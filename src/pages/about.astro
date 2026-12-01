@@ -3,18 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import MatdoMark from "../components/MatdoMark.astro";
 import { APP_STORE_URL } from "../consts";
 
-// Founder card: shown only once a name is filled in. Leave name empty to hide it.
-// photo is a path under public/ (e.g. "/team/stanley-chan.jpg"); leave empty for no photo.
-const FOUNDER = {
-  name: "Stanley Chan",
-  role: "Founder, business and technology lead",
-  bio: [
-    "Stanley Chan founded Matdo Lab and runs both sides of the company: the business, and the technology behind Matdo Grade and Matdo Check, from product design and engineering to operations and customer support.",
-    "He brings 20 years of experience in the camera industry and is an expert in machine learning and pattern recognition, the same foundations that let Matdo Grade read a photographed page of homework and check it.",
-  ],
-  photo: "/team/stanley-chan.webp",
-  linkedin: "",
-};
+import { TEAM } from "../data/team";
+
+const founder = TEAM[0];
 ---
 <Layout
   title="About Matdo Lab — Education technology company"
@@ -40,7 +31,7 @@ const FOUNDER = {
     <div class="wrap story-copy reveal">
       <span class="eyebrow">Our story</span>
       <h2 id="story-title">Why we built Matdo</h2>
-      <p>Matdo was started by <a href="#team">Stanley Chan</a>, a parent in West Lafayette, Indiana. Years of working alongside teachers, parents and local tutoring centers showed him how much time goes into the everyday tasks around learning: signing kids in at the front desk, checking homework at the kitchen table. Matdo builds simple, affordable tools that take care of that work, so the adults in a child's life can spend more time helping them learn. We hope Matdo becomes a trusted helper for parents and teachers everywhere.</p>
+      <p>Matdo was started by <a href="/team/">Stanley Chan</a>, a parent in West Lafayette, Indiana. Years of working alongside teachers, parents and local tutoring centers showed him how much time goes into the everyday tasks around learning: signing kids in at the front desk, checking homework at the kitchen table. Matdo builds simple, affordable tools that take care of that work, so the adults in a child's life can spend more time helping them learn. We hope Matdo becomes a trusted helper for parents and teachers everywhere.</p>
     </div>
   </section>
 
@@ -60,18 +51,14 @@ const FOUNDER = {
         <div><dt>Business model</dt><dd>Subscriptions. Matdo Check: 7-day free trial, then from $2.99 a month. Matdo Grade at launch: free start, monthly plans from $4.99 to $39.99, and top-ups.</dd></div>
         <div><dt>Contact</dt><dd><a href="mailto:matdo@matdolab.com">matdo@matdolab.com</a> · <a href="/contact/">Contact form</a></dd></div>
       </dl>
-      {FOUNDER.name && (
-        <div class="founder reveal" id="team">
-          {FOUNDER.photo && <img class="founder-photo" src={FOUNDER.photo} alt={`Portrait of ${FOUNDER.name}`} width="160" height="160" loading="lazy" />}
-          <div>
-            <span class="eyebrow">Founder and team</span>
-            <h3>{FOUNDER.name}</h3>
-            <p class="founder-role">{FOUNDER.role}, Matdo Lab LLC</p>
-            {FOUNDER.bio.map((line) => <p>{line}</p>)}
-            {FOUNDER.linkedin && <a href={FOUNDER.linkedin}>LinkedIn <span aria-hidden="true">→</span></a>}
-          </div>
-        </div>
-      )}
+      <a class="founder reveal" href="/team/">
+        {founder.photo && <img class="founder-photo" src={founder.photo} alt="" width="72" height="72" loading="lazy" />}
+        <span>
+          <span class="founder-name">{founder.name}</span>
+          <span class="founder-role">{founder.role}</span>
+        </span>
+        <span class="founder-cta">Meet the team <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
@@ -176,17 +163,19 @@ const FOUNDER = {
   .section-heading { max-width: 42rem; margin: 0 auto 36px; text-align: center; }
 
   #company { scroll-margin-top: 40px; }
-  #team { scroll-margin-top: 160px; }
   .facts { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--color-line); border-radius: 16px; overflow: hidden; }
   .facts > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; padding: 16px 24px; }
   .facts > div + div { border-top: 1px solid var(--color-line); }
   .facts dt { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-forest); padding-top: 3px; }
   .facts dd { margin: 0; color: #3d4b47; line-height: 1.6; }
-  .facts a, .founder a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .founder { max-width: 860px; margin: 24px auto 0; padding: 24px; background: #fff; border: 1px solid var(--color-line); border-radius: 16px; display: flex; gap: 24px; align-items: flex-start; }
-  .founder-photo { flex: none; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
-  .founder p + p { margin-top: 10px; }
-  @media (max-width: 600px) { .founder { flex-direction: column; } .founder-photo { width: 120px; height: 120px; } }
+  .facts a, .story-copy a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .founder { max-width: 860px; margin: 24px auto 0; padding: 16px 24px; background: #fff; border: 1px solid var(--color-line); border-radius: 16px; display: flex; gap: 18px; align-items: center; color: inherit; text-decoration: none; }
+  .founder:hover { border-color: var(--color-teal); }
+  .founder-photo { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .founder-name { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--color-forest); }
+  .founder-role { display: block; color: #55665f; font-size: 0.95rem; }
+  .founder-cta { margin-left: auto; color: var(--color-teal); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) { .founder { flex-wrap: wrap; } .founder-cta { margin-left: 0; width: 100%; } }
   .founder h3 { font-size: 1.5rem; margin: 8px 0 2px; }
   .founder-role { color: #55665f; font-size: 0.95rem; margin-bottom: 10px; }
   .founder p { color: #3d4b47; line-height: 1.6; }

@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { TEAM } from "../data/team";
+---
+<Layout
+  title="Team — Matdo Lab"
+  description="The people behind Matdo Lab LLC, the education technology company in West Lafayette, Indiana that builds Matdo Grade and Matdo Check."
+>
+  <section class="page-hero" aria-labelledby="team-title">
+    <div class="wrap">
+      <span class="eyebrow">Team</span>
+      <h1 id="team-title">The people behind Matdo</h1>
+      <p class="lede">Matdo Lab LLC is founder-led. One person designs, builds and runs Matdo Grade and Matdo Check, and answers your emails.</p>
+    </div>
+  </section>
+
+  <section class="team-section band-cream2" aria-label="Team members">
+    <div class="wrap">
+      {TEAM.map((m) => (
+        <article class="member">
+          {m.photo && <img class="member-photo" src={m.photo} alt={`Portrait of ${m.name}`} width="200" height="200" />}
+          <div>
+            <h2>{m.name}</h2>
+            <p class="member-role">{m.role}, Matdo Lab LLC</p>
+            {m.bio.map((line) => <p>{line}</p>)}
+            {m.linkedin && <a href={m.linkedin}>LinkedIn <span aria-hidden="true">→</span></a>}
+          </div>
+        </article>
+      ))}
+      <p class="team-more">Want to know more about the company? See <a href="/about/">About Matdo Lab</a> or <a href="/contact/">get in touch</a>.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero { padding: 136px 0 60px; text-align: center; }
+  .page-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -0.03em; margin: 1rem 0 1.1rem; text-wrap: balance; }
+  .lede { font-size: 1.2rem; color: #3d4b47; max-width: 42rem; margin-inline: auto; }
+  .team-section { padding: clamp(56px, 7vw, 88px) 0; }
+  .member { max-width: 860px; margin: 0 auto; padding: clamp(24px, 3vw, 36px); background: #fff; border: 1px solid var(--color-line); border-radius: 16px; display: flex; gap: 32px; align-items: flex-start; }
+  .member + .member { margin-top: 24px; }
+  .member-photo { flex: none; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
+  .member h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 4px; }
+  .member-role { color: #55665f; font-size: 0.98rem; margin-bottom: 14px; }
+  .member p { color: #3d4b47; line-height: 1.65; }
+  .member p + p { margin-top: 12px; }
+  .member a, .team-more a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .team-more { max-width: 860px; margin: 28px auto 0; text-align: center; color: #3d4b47; }
+  @media (max-width: 600px) {
+    .page-hero { padding: 116px 0 44px; }
+    .member { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+    .member-photo { width: 150px; height: 150px; }
+  }
+</style>
