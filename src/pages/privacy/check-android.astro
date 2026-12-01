@@ -1,0 +1,582 @@
+---
+import LegalProductTabs from "../../components/LegalProductTabs.astro";
+import LegalPlatformTabs from "../../components/LegalPlatformTabs.astro";
+import Layout from "../../layouts/Layout.astro";
+
+// LEGAL DOCUMENT — treat edits with care.
+//
+// Matdo Check for Android. Written by hand from the app's code in the sibling
+// repo matdo-check-android (version 1.5.0, versionCode 14, the build on Google
+// Play). The Android app has no in-app policy screen yet; when it gets one, it
+// must say what this page says. Google Play compares the listing, this page,
+// the Data safety form and the binary.
+//
+// The big difference from iOS (privacy/check.astro): Multiple Devices syncs
+// through Cloud Firestore in Matdo Lab's own Firebase project (matdo-check),
+// not through the customer's own cloud account. Matdo Lab therefore stores
+// synced Attendee Records on the Center's behalf. Sections 4, 9, 11 and 16
+// say so; keep them in step with the app.
+//
+// DECIDED (owner, 30 Aug 2026, for the Check policy): no postal address is
+// published; email is the contact channel for privacy requests.
+const COMPANY = "Matdo Lab LLC";
+const EMAIL = "matdo@matdolab.com";
+const BUSINESS_LOCATION = "West Lafayette, Indiana, United States";
+
+const EFFECTIVE = "1 December 2026";
+
+const toc = [
+  ["s1", "Introduction"],
+  ["s2", "Summary"],
+  ["s3", "Definitions"],
+  ["s4", "Our role and your role"],
+  ["s5", "Attendee Records on the Device"],
+  ["s6", "Information we receive"],
+  ["s7", "Purchases, subscriptions and the free trial"],
+  ["s8", "Backups and spreadsheets"],
+  ["s9", "Multiple Devices"],
+  ["s10", "Access controls within the App"],
+  ["s11", "Children's information"],
+  ["s12", "How we use information"],
+  ["s13", "Legal bases for processing (EEA and UK)"],
+  ["s14", "Service providers and disclosure"],
+  ["s15", "International transfers"],
+  ["s16", "Retention and deletion"],
+  ["s17", "Security"],
+  ["s18", "Your rights"],
+  ["s19", "Changes to this Policy"],
+  ["s20", "Contact and complaints"],
+];
+
+const summary = [
+  "Attendance records are kept in the App on your Android phone or tablet. With Multiple Devices off, they never leave it unless your staff send them somewhere.",
+  "Multiple Devices is off unless you switch it on. When it is on, records are synced through Google's Cloud Firestore in a project operated by Matdo Lab, and we store them on your Center's behalf.",
+  "The App has no Matdo account, no analytics, no advertising and no advertising ID. Signing in with Google is needed only for Multiple Devices.",
+  "The App keeps a daily backup on the Device. Copying it to a folder you choose, such as Google Drive, is up to you. The App is excluded from Android's own device backup.",
+  "The App does not use the camera, location, contacts or notifications.",
+  "Google Play processes all purchases. We never see payment details.",
+];
+---
+
+<Layout
+  title="Privacy Policy — Matdo Check for Android"
+  description="The Matdo Check for Android privacy policy. Attendance records stay on the device unless the center turns on Multiple Devices, which syncs them through Google Cloud Firestore in a project operated by Matdo Lab LLC."
+>
+  <!-- MASTHEAD -->
+  <section class="doc-head">
+    <div class="wrap doc-wrap">
+      <LegalProductTabs product="check" document="privacy" />
+      <LegalPlatformTabs product="check" document="privacy" platform="android" />
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="doc-sub">Matdo Check for Android</p>
+
+      <dl class="doc-meta">
+        <div><dt>Effective</dt><dd><time datetime="2026-12-01">{EFFECTIVE}</time></dd></div>
+        <div><dt>Publisher</dt><dd>{COMPANY}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="doc-body">
+    <div class="wrap doc-wrap">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Contents</h2>
+        <ol>
+          {toc.map(([id, label]) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <article class="doc">
+        <!-- 1 -->
+        <h2 id="s1">1. Introduction</h2>
+        <p>
+          This Privacy Policy (the <strong>“Policy”</strong>) explains how {COMPANY} (<strong>“Matdo”</strong>, <strong>“we”</strong>, <strong>“us”</strong>, <strong>“our”</strong>) handles personal information in connection with the Matdo Check application for Android phones and tablets (the <strong>“App”</strong>).
+        </p>
+        <p>
+          Matdo Check for iPad and iPhone has its <a href="/privacy/check/">own Privacy Policy</a>, which also covers the website at matdolab.com. The two apps work differently in one important way: on Android, Multiple Devices syncs records through a cloud service that we operate (section 9), not through the Center's own cloud account.
+        </p>
+        <p>
+          Downloads and purchases through Google Play are also governed by Google's terms and <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.
+        </p>
+        <p>
+          This Policy is written in English. The App can be used in several languages, but this Policy is published only in English, and the English version governs.
+        </p>
+
+        <!-- 2 -->
+        <h2 id="s2">2. Summary</h2>
+        <div class="callout">
+          <p class="callout-label">Non-binding summary</p>
+          <ul>
+            {summary.map((s) => <li>{s}</li>)}
+          </ul>
+          <p class="callout-note">
+            This summary is provided for clarity. It is not a substitute for the full Policy, and in the event of any inconsistency the numbered sections below prevail.
+          </p>
+        </div>
+
+        <!-- 3 -->
+        <h2 id="s3">3. Definitions</h2>
+        <dl class="defs">
+          <dt>Attendee Records</dt>
+          <dd>
+            The data a Center enters into or generates within the App: attendee names; optional telephone number, grade and student number; check-in and check-out times, with the location name and any note recorded with them; the Center's name; and the log of corrections staff make to times.
+          </dd>
+          <dt>Center</dt>
+          <dd>
+            The tutoring center, school, club, camp, or other organisation that installs and operates the App on its own devices.
+          </dd>
+          <dt>Device</dt>
+          <dd>The Android phone or tablet on which the App is installed.</dd>
+          <dt>You</dt>
+          <dd>The reader of this Policy: a Center operating the App, or a member of its staff.</dd>
+        </dl>
+
+        <!-- 4 -->
+        <h2 id="s4">4. Our role and your role</h2>
+        <p>
+          The Center decides which attendees are entered, for what purpose, and for how long records are kept. In the terminology of the EU and UK General Data Protection Regulation, <strong>the Center is the controller</strong> of Attendee Records.
+        </p>
+        <ul>
+          <li>
+            <strong>With Multiple Devices off</strong>, Attendee Records stay on the Device and in any place the Center's staff send them. We never receive them and have no technical means of retrieving them.
+          </li>
+          <li>
+            <strong>With Multiple Devices on</strong>, we store the Center's Attendee Records in our cloud project so that the Center's devices can share them (section 9). We do this only on the Center's behalf and on its instructions, as its <strong>processor</strong> (or, under US state privacy laws, its service provider). We do not use the records for any purpose of our own.
+          </li>
+          <li>
+            We are the controller of the limited personal information described in section 6 that we receive for our own purposes, such as messages you send us.
+          </li>
+        </ul>
+        <p>
+          The Center remains responsible for meeting its own obligations to attendees and their parents or guardians, including any notice, consent, retention, and access requirements imposed by law, by its franchise or licensing agreements, or by its own policies.
+        </p>
+
+        <!-- 5 -->
+        <h2 id="s5">5. Attendee Records on the Device</h2>
+        <p>
+          The App stores Attendee Records in a single database in its private storage on the Device, which other apps cannot read. With Multiple Devices off, every check-in function works without a network connection, and the App makes no network connection except to Google Play (section 7).
+        </p>
+        <p>
+          The database relies on Android's own protection of each app's private storage and on the Device's encryption. <strong>The App does not add encryption of its own.</strong>
+        </p>
+        <p>
+          The App also keeps a few settings on the Device: its appearance, language, name order, the alert times that color visits in Records, and the Device's location name. They contain no personal information and are not synced.
+        </p>
+        <p>
+          A Center that runs more than one site can give each Device a location name in Settings, such as "Main Street". It is a name typed by staff, not the Device's geographic location; the App does not use location services. Every check-in made on the Device is stored with that name, so it is part of the Attendee Record wherever the record goes.
+        </p>
+        <p>
+          Staff can import names from a spreadsheet (.csv or .xlsx) or pasted text. The file is read on the Device and is not kept or sent anywhere.
+        </p>
+        <p>
+          Staff can correct times, and every correction is logged. An unenrolled attendee can also be removed: they leave the roster, the records screens and check-in search for good, but their past attendance is kept, so the record stays complete.
+        </p>
+        <p>
+          Uninstalling the App deletes its database, its on-Device backups and its settings. Copies outside the App are addressed in sections 8 and 9.
+        </p>
+
+        <!-- 6 -->
+        <h2 id="s6">6. Information we receive</h2>
+        <h3>6.1 Multiple Devices</h3>
+        <p>
+          If the Center switches on Multiple Devices, we receive and store the information described in section 9, on the Center's behalf. With it off, we receive <strong>no Attendee Records</strong>.
+        </p>
+
+        <h3>6.2 Messages you send us</h3>
+        <p>
+          If you email us or use the contact form at matdolab.com, we receive what you send: your name and email address and the content of your message. The contact form is delivered by Web3Forms, as described in the <a href="/privacy/check/#s6">Privacy Policy for iPad and iPhone</a>.
+        </p>
+
+        <h3>6.3 Reports provided to us by Google Play</h3>
+        <p>
+          As a Google Play developer we receive reports on installs, purchases and subscriptions. They do not show us payment details. Google Play may also make crash and performance reports available to us from Devices whose owners have allowed Android to share usage and diagnostics data. We do not include Attendee Records in these reports. Some Google libraries used by the App for sign-in, sync and purchases may send their own diagnostic information to Google under Google's privacy policy; the App itself sends no analytics.
+        </p>
+
+        <!-- 7 -->
+        <h2 id="s7">7. Purchases, subscriptions and the free trial</h2>
+        <p>
+          All purchases and subscriptions are processed by Google Play under Google's own terms and privacy policy. Payment details are never shown to us and never pass through the App.
+        </p>
+        <p>
+          To check whether a plan is active, the App asks Google Play when it starts and when it returns to the screen, and keeps the last answer on the Device. The answer is not sent to us and carries no Attendee Records.
+        </p>
+        <p>
+          The 7-day free trial is timed by the App on the Device. To time it, the App reads when it was installed and the date of its oldest record. These stay on the Device.
+        </p>
+
+        <!-- 8 -->
+        <h2 id="s8">8. Backups and spreadsheets</h2>
+        <h3>8.1 Daily backup on the Device</h3>
+        <p>
+          Once a day the App copies its database into its private storage on the Device, so that a mistake can be undone. The most recent 14 days are kept, plus up to five copies staff save by name. <strong>These copies are not encrypted by the App.</strong> They are deleted when the App is uninstalled.
+        </p>
+
+        <h3>8.2 Copying backups to a folder you choose</h3>
+        <p>
+          Staff can choose a folder for backups in the App, using Android's own file picker. Each day's backup is then copied there, and the seven most recent copies from each Device are kept. The folder can be on the Device, a USB drive, or a cloud storage service such as Google Drive or OneDrive. <strong>Where the copies go is the Center's choice</strong>: the App only writes the file, and any upload is done by the storage service under the Center's own account. The App does not talk to these services itself, and the copies are not sent to us. <strong>They are not encrypted by the App.</strong> Until a folder is chosen, backups stay on the Device only.
+        </p>
+
+        <h3>8.3 Restoring</h3>
+        <p>
+          When the App is first set up, staff can restore a backup from a folder or file they choose, including a backup made by Matdo Check for iPad and iPhone. The file is read on the Device.
+        </p>
+
+        <h3>8.4 Monthly spreadsheets</h3>
+        <p>
+          Staff can make a month's attendance into a spreadsheet (an .xlsx file) and send it with Android's share sheet, for example to email, a messaging app or a storage service. The file holds attendee names and their check-in and check-out times, with a tab for each location. It does not include phone numbers. Once shared, the file is handled by the app or service staff chose, not by us.
+        </p>
+
+        <h3>8.5 Android device backup</h3>
+        <p>
+          The App is excluded from Android's own backup and device transfer, so its data is not copied to the Device owner's Google account by Android.
+        </p>
+
+        <!-- 9 -->
+        <h2 id="s9">9. Multiple Devices</h2>
+        <p>
+          <strong>Multiple Devices is off unless a member of staff switches it on</strong> in Settings, under Multiple Devices. It keeps several Android phones and tablets in step for one Center.
+        </p>
+        <h3>9.1 Signing in with Google</h3>
+        <p>
+          To turn it on, staff sign in with a Google account, through Google's own sign-in. We receive the account's email address and a sign-in identifier from Google's Firebase Authentication service. We do not receive the account's password.
+        </p>
+        <h3>9.2 What is synced, and where</h3>
+        <p>
+          While Multiple Devices is on, the Center's Attendee Records are stored in Google Cloud Firestore, in a Firebase project operated by Matdo Lab. That includes every attendee's name, phone number, grade, student number and status, every visit with its times, location name and note, the correction log, and the Center's name and time zone. Records made on a Device before Multiple Devices was switched on are uploaded too.
+        </p>
+        <p>
+          For each Device we also store its name (as set in Android, or else its model), its manufacturer and model, a random identifier created by the App, the Google account signed in on it, and when it was last seen. For the Center we store which Google accounts are members and the account that set it up.
+        </p>
+        <h3>9.3 Who can see the records</h3>
+        <p>
+          Only Google accounts that are members of the Center can read or change its records, and the App enforces this with access rules on our cloud project. A Device signed in to a different Google account, such as a member of staff's own phone, joins with a code created on a Device that is already a member. Codes expire after 24 hours, but <strong>anyone holding a live code can join</strong>, so the Center should show codes only to its own staff.
+        </p>
+        <p>
+          As the operator of the cloud project, Matdo Lab can technically access the stored records. We do not look at them except where needed to keep the service working, to investigate a problem the Center reports, at the Center's request, or where the law requires it.
+        </p>
+        <h3>9.4 Switching it off</h3>
+        <p>
+          Switching Multiple Devices off, or leaving, stops syncing on that Device and keeps its records on the Device. It does not delete the Center's records from our cloud project. To have them deleted, the Center can write to us (section 16).
+        </p>
+        <p>
+          Each Device's instructor PIN, fingerprint or face unlock setting, backup folder and location name stay on that Device and are not synced.
+        </p>
+
+        <!-- 10 -->
+        <h2 id="s10">10. Access controls within the App</h2>
+        <p>
+          The check-in screen is intended to be visible at a counter and shows attendee names during search and confirmation. Every other function — the roster, records, history and corrections — is behind the instructor PIN, and the Settings area is additionally behind the Device's fingerprint, face unlock, or screen lock. Instructor screens close automatically after two minutes without interaction.
+        </p>
+        <p>
+          A forgotten instructor PIN can be replaced by anyone who passes the Device's fingerprint, face unlock or screen lock. The Device's screen lock therefore protects the instructor screens as well as Settings. The App never receives fingerprint or face data; Android checks it.
+        </p>
+        <p>
+          The Center is responsible for choosing a PIN that is not easily guessed, for limiting who knows it, and for keeping the Device protected by a screen lock.
+        </p>
+
+        <!-- 11 -->
+        <h2 id="s11">11. Children's information</h2>
+        <p>
+          Centers using the App commonly record the names of children. The App is not directed at children as its users and does not ask a child for information: an attendee checking in types only a name that staff have already enrolled. The App contains no advertising, no analytics, and no social features.
+        </p>
+        <p>
+          With Multiple Devices off, children's information stays on the Center's Devices and wherever the Center's staff send it, and we do not receive it.
+        </p>
+        <p>
+          With Multiple Devices on, we store children's information as part of the Center's Attendee Records, <strong>solely on the Center's behalf and for the Center's use</strong>. We do not use it for any other purpose, do not disclose it to anyone other than the service providers in section 14, and do not use it to contact children or their families. A Center that switches Multiple Devices on is responsible for giving any notice and obtaining any consent required before a child's details are entered and stored this way — whether under the Children's Online Privacy Protection Act, education-records legislation, applicable data protection law, or its own agreements. A parent or guardian may ask the Center to review or delete a child's records; we will help the Center do so on request.
+        </p>
+
+        <!-- 12 -->
+        <h2 id="s12">12. How we use information</h2>
+        <ul>
+          <li><strong>Synced Attendee Records and Device details</strong> — only to provide Multiple Devices to the Center, to keep it secure, and to fix problems with it.</li>
+          <li><strong>Google account email addresses</strong> — to control who can access a Center's records, and to show the Center which accounts and Devices are members.</li>
+          <li><strong>Messages you send us</strong> — to respond to your enquiry and to provide support.</li>
+          <li><strong>Google Play reports</strong> — to understand sales, run our business, and fix defects in the App.</li>
+        </ul>
+        <p>
+          We do not use any of this information for advertising, profiling, or automated decision-making that produces legal or similarly significant effects. We do not sell personal information, and we do not share it for cross-context behavioural advertising.
+        </p>
+
+        <!-- 13 -->
+        <h2 id="s13">13. Legal bases for processing (EEA and UK)</h2>
+        <ul>
+          <li>
+            <strong>Synced Attendee Records</strong> — we process these as the Center's processor, on its instructions. The Center, as controller, determines the legal basis.
+          </li>
+          <li>
+            <strong>Google account email addresses and Device details</strong> — the performance of our contract with the Center to provide Multiple Devices, and our legitimate interest in keeping it secure.
+          </li>
+          <li>
+            <strong>Messages you send us</strong> — our legitimate interests in responding to enquiries and supporting customers, and, where your message concerns a purchase, the performance of a contract or steps taken at your request.
+          </li>
+          <li>
+            <strong>Crash and performance reports</strong> — where those reports constitute personal information, our legitimate interests in keeping the App reliable.
+          </li>
+        </ul>
+
+        <!-- 14 -->
+        <h2 id="s14">14. Service providers and disclosure</h2>
+        <p>We do not sell personal information. It may be handled by the following providers or recipients:</p>
+        <ul>
+          <li>
+            <strong>Google LLC (Firebase Authentication and Cloud Firestore)</strong> — signs staff in and stores synced Attendee Records and Device details for Multiple Devices, as our service provider, under the <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy and security terms</a>.
+          </li>
+          <li>
+            <strong>Google LLC (Google Play)</strong> — distributes the App and processes all purchases, as an independent controller in respect of your relationship with Google Play, under its own privacy policy.
+          </li>
+          <li>
+            <strong>Web3Forms and GitHub</strong> — deliver contact-form messages and host matdolab.com, as described in the <a href="/privacy/check/#s16">Privacy Policy for iPad and iPhone</a>.
+          </li>
+          <li>
+            <strong>Legal requirements</strong> — where disclosure is required by law, court order, or a lawful request from a public authority, or is necessary to establish, exercise, or defend legal claims.
+          </li>
+          <li>
+            <strong>Business transfer</strong> — in connection with a merger, acquisition, or sale of assets, in which case we will take reasonable steps to ensure the recipient honours this Policy.
+          </li>
+        </ul>
+        <p>
+          Where a Center uses Multiple Devices to give its own staff access to its records, that is the Center sharing records within its own organisation, not a disclosure by us.
+        </p>
+
+        <!-- 15 -->
+        <h2 id="s15">15. International transfers</h2>
+        <p>
+          We are established in the United States. Synced Attendee Records are stored by Google Cloud Firestore, and Google may process them in the United States and other countries where it operates. If you use Multiple Devices or contact us from outside the United States, your information will be transferred to and processed in the United States, where data protection law may differ from that of your own jurisdiction. Where applicable law requires a transfer mechanism, we rely on one it permits, such as the standard contractual clauses in Google's data processing terms.
+        </p>
+
+        <!-- 16 -->
+        <h2 id="s16">16. Retention and deletion</h2>
+        <ul>
+          <li>
+            <strong>Attendee Records on the Device</strong> — kept for as long as the Center chooses. Uninstalling the App deletes them, with the App's on-Device backups. Copies the Center made in a chosen folder or shared as spreadsheets remain until the Center deletes them there.
+          </li>
+          <li>
+            <strong>Synced Attendee Records and Device details</strong> — kept in our cloud project while the Center uses Multiple Devices, and until the Center asks us to delete them. Switching Multiple Devices off or uninstalling the App does not delete them. To have a Center's synced records deleted, the Google account that set up the Center can write to us from that account's email address, and we will delete them within 30 days. A Device that leaves the Center is removed from its member list.
+          </li>
+          <li>
+            <strong>Correspondence</strong> — kept for as long as reasonably necessary to handle your enquiry, provide support, keep business records, and establish or defend legal claims, then deleted.
+          </li>
+          <li>
+            <strong>Provider-held information</strong> — Google Play reports, contact-form delivery data and site logs are kept under the practices of Google, Web3Forms and GitHub.
+          </li>
+        </ul>
+
+        <!-- 17 -->
+        <h2 id="s17">17. Security</h2>
+        <p>
+          The App keeps its database in Android's private app storage, requires a six-digit instructor PIN stored only as a slow, salted hash, enforces an escalating lockout after failed attempts, and puts Settings, and the replacement of a forgotten PIN, behind the Device's own screen lock. Backups are not encrypted by the App.
+        </p>
+        <p>
+          Synced records travel to and from Google over encrypted connections and are encrypted at rest by Google. Access is limited to the Center's member accounts by access rules on our cloud project, and access to the project itself is limited to Matdo Lab.
+        </p>
+        <p>
+          No method of storage or transmission is completely secure. The security of Attendee Records also depends on measures within the Center's control — the Device's screen lock, who is told the instructor PIN, who can sign in to the Google accounts the Center uses, to whom the Center shows join codes, and where it sends backups and spreadsheets.
+        </p>
+
+        <!-- 18 -->
+        <h2 id="s18">18. Your rights</h2>
+        <p>
+          Depending on where you live, you may have the right to request access to the personal information we hold about you, to have it corrected or deleted, to restrict or object to its processing, to receive it in a portable form, and not to be discriminated against for exercising these rights. Residents of the EEA and UK may also complain to their supervisory authority, and in the United Kingdom to the Information Commissioner's Office. <strong>We do not sell or share personal information</strong> as those terms are defined in the California Consumer Privacy Act.
+        </p>
+        <p>
+          To exercise a right, write to us at the address in section 20. We will verify your request by reference to the email address you write from, and respond within the period the law requires.
+        </p>
+        <p class="notice">
+          Requests about attendance records should go to the Center that operates the App, because the Center decides what they contain. Where the records are synced through Multiple Devices, we will help the Center respond. If you are unsure which Center that is, we will help you identify it where we can.
+        </p>
+
+        <!-- 19 -->
+        <h2 id="s19">19. Changes to this Policy</h2>
+        <p>
+          We may amend this Policy from time to time. The current version is always published at this address, with its effective date shown at the top. Where a change materially affects your rights, we will take reasonable steps to bring it to your attention. If a change requires your consent under applicable law, we will ask for it separately.
+        </p>
+
+        <!-- 20 -->
+        <h2 id="s20">20. Contact and complaints</h2>
+        <p>
+          The controller of the personal information we receive for our own purposes, as described in sections 6.2 and 6.3, is {COMPANY}. For synced Attendee Records, the Center is the controller and we act on its behalf.
+        </p>
+        <dl class="defs contact">
+          <dt>Email</dt>
+          <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          <dt>Location</dt>
+          <dd>{BUSINESS_LOCATION}</dd>
+        </dl>
+        <p>
+          We aim to resolve any concern directly. If you are in the EEA or the UK and remain dissatisfied, you may complain to your national supervisory authority.
+        </p>
+
+        <p class="colophon">
+          End of Policy · Effective {EFFECTIVE} · {COMPANY}
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- Masthead ---- */
+  .doc-head {
+    padding: 140px 0 44px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .doc-wrap { max-width: 780px; }
+  .doc-head h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+    margin: 0.9rem 0 0.5rem;
+  }
+  .doc-sub { color: #55665f; font-size: 1.05rem; margin-bottom: 2rem; }
+
+  .doc-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px 24px;
+    margin: 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .doc-meta dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .doc-meta dd { margin: 0; font-size: 0.98rem; color: var(--color-forest); font-weight: 500; }
+
+  /* ---- Body ---- */
+  .doc-body { padding: 56px 0 clamp(64px, 9vw, 110px); }
+
+  /* Contents */
+  .toc {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 26px 30px 22px;
+    margin-bottom: 3.5rem;
+    background: #fff;
+  }
+  .toc h2 {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    margin: 0 0 1rem;
+    font-weight: 700;
+  }
+  .toc ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 40px; }
+  .toc li { margin-bottom: 0.42rem; break-inside: avoid; }
+  .toc a { color: #3d4b47; font-size: 0.94rem; line-height: 1.45; }
+  .toc a:hover { color: var(--color-teal); text-decoration: underline; }
+
+  /* Sections */
+  .doc h2 {
+    font-size: clamp(1.18rem, 2.1vw, 1.42rem);
+    color: var(--color-forest);
+    margin: 3rem 0 0.9rem;
+    scroll-margin-top: 112px;
+  }
+  .doc h3 {
+    font-family: var(--font-sans);
+    font-size: 1.01rem;
+    font-weight: 700;
+    color: var(--color-forest);
+    margin: 1.9rem 0 0.7rem;
+  }
+  .doc p, .doc li {
+    color: #3a4844;
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+  .doc p { margin-bottom: 1rem; }
+  .doc ul { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+  .doc ul li { margin-bottom: 0.65rem; }
+  .doc ul li::marker { color: var(--color-sage); }
+  .doc strong { color: var(--color-forest); font-weight: 600; }
+  .doc a { color: var(--color-teal); text-decoration: underline; }
+  .doc a:hover { color: var(--color-forest); }
+  .doc a, .toc a { text-underline-offset: 0.16em; }
+
+  /* Summary callout */
+  .callout {
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-sage);
+    border-radius: var(--radius-sm);
+    background: #fbfaf6;
+    padding: 24px 28px 20px;
+    margin-bottom: 1.4rem;
+  }
+  .callout-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+  .callout ul { margin-bottom: 1rem; }
+  .callout-note {
+    font-size: 0.9rem;
+    color: #6a7b76;
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Definition lists */
+  .defs { margin: 0 0 1.4rem; }
+  .defs dt {
+    font-weight: 700;
+    color: var(--color-forest);
+    margin-top: 1.05rem;
+    font-size: 1rem;
+  }
+  .defs dt:first-child { margin-top: 0; }
+  .defs dd {
+    margin: 0.3rem 0 0;
+    color: #3a4844;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .contact dd { font-weight: 500; }
+
+  /* Practical-limit notice */
+  .notice {
+    border-left: 3px solid var(--color-gold);
+    background: #fdfbf3;
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.99rem;
+  }
+
+  .colophon {
+    margin-top: 3.4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.86rem;
+    color: #7d8d87;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 700px) {
+    .doc-head { padding: 116px 0 36px; }
+    .toc ol { columns: 1; }
+    .toc { padding: 22px 22px 18px; }
+  }
+
+  @media print {
+    :global(#site-header), :global(footer) { display: none; }
+    .doc-head { padding-top: 0; }
+    .doc-body { padding-top: 24px; }
+    .toc { break-after: page; }
+    .doc h2 { break-after: avoid; }
+    .doc p, .doc li { font-size: 10.5pt; line-height: 1.55; }
+    .doc a { color: inherit; text-decoration: none; }
+  }
+</style>

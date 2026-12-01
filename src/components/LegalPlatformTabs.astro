@@ -1,9 +1,10 @@
 ---
 // Second row under LegalProductTabs on a product that has a separate policy
-// for each platform (Matdo Grade's Privacy Policy). Written by
-// matdo-grade/tools/legal_to_web.py into the generated pages.
+// for each platform (the Privacy Policies of Matdo Grade and Matdo Check).
+// matdo-grade/tools/legal_to_web.py writes it into the generated Grade pages;
+// the Check pages are written by hand.
 interface Props {
-  product: "grade";
+  product: "grade" | "check";
   document: "privacy";
   platform: "ios" | "android";
 }
