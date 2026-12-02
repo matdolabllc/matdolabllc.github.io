@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import MatdoMark from "../components/MatdoMark.astro";
 import HomeDemo from "../components/HomeDemo.astro";
+import { PLAY_STORE_LIVE } from "../consts";
 
 ---
 <Layout
@@ -34,10 +35,10 @@ import HomeDemo from "../components/HomeDemo.astro";
           <a href="/grade/#how-grade-works">See how it works <span aria-hidden="true">→</span></a>
         </article>
         <article class="co-card co-check">
-          <span class="co-label">Matdo Check · attendance · on the App Store</span>
+          <span class="co-label">Matdo Check · attendance · {PLAY_STORE_LIVE ? "on the App Store and Google Play" : "on the App Store"}</span>
           <h3>Front-desk check-in for tutoring centers.</h3>
-          <p>Students check in and out on an iPad; staff see attendance on any paired iPad or iPhone. Works offline, syncs through the center's own iCloud, and exports monthly attendance spreadsheets.</p>
-          <p class="co-meta">iPad &amp; iPhone · 7-day free trial, then from $2.99/month</p>
+          <p>Students check in and out on a tablet at the counter; staff see attendance on any paired phone or tablet. Works offline, keeps every device in step, and exports monthly attendance spreadsheets.</p>
+          <p class="co-meta">iPad, iPhone &amp; Android · 7-day free trial, then from $2.99/month</p>
           <a href="/check/">See Matdo Check <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -55,8 +56,8 @@ import HomeDemo from "../components/HomeDemo.astro";
           </div>
           <figcaption>
             <span class="dev-app">Matdo Check</span>
-            <h3>Pair your iPads and iPhones.</h3>
-            <p>Run the front desk on an iPad and see the same attendance on your iPhone. With Multiple Devices on, every device stays in step through your own iCloud.</p>
+            <h3>Pair your phones and tablets.</h3>
+            <p>Run the front desk on a tablet and see the same attendance on your phone. With Multiple Devices on, every device stays in step: through your own iCloud on iPad and iPhone, and through Google Cloud on Android.</p>
           </figcaption>
         </figure>
         <figure class="dev dev-grade">
@@ -122,7 +123,7 @@ import HomeDemo from "../components/HomeDemo.astro";
     <div class="wrap">
       <div class="cta reveal">
         <h2>Get started with Matdo.</h2>
-        <p class="cta-sub">Matdo Check is on the App Store with a 7-day free trial. Matdo Grade is in early access: join to try it before launch.</p>
+        <p class="cta-sub">Matdo Check is on the App Store{PLAY_STORE_LIVE ? " and Google Play" : ", and coming soon to Google Play,"} with a 7-day free trial. Matdo Grade is in early access: join to try it before launch.</p>
         <div class="cta-actions">
           <a class="btn btn-cta cta-check" href="/check/">Try Matdo Check free →</a>
           <a class="btn btn-cta cta-grade" href="/grade/try/">Join Grade early access →</a>
