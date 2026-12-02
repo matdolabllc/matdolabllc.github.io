@@ -6,7 +6,7 @@
 // public/demo/tutorials/check-in.vtt and check-out.vtt). Names are the app's demo roster.
 // Grade: real Matdo Grade results, already graded. Pages, mark positions, answers
 // and explanations all come from src/data/gradedSamples.ts (copied from the app).
-import { APP_STORE_URL } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
 import { samples } from "../data/gradedSamples";
 import { markPaths, placeEssayNotes, placeMarks } from "../lib/gradeMarks";
 
@@ -73,7 +73,7 @@ const roster = [
       <img src="/logos/matdo-check-mark.png" width="552" height="782" alt="" />
       <div>
         <h2 id="hd-check-title">Matdo Check</h2>
-        <p>For tutoring center owners, managers and tutors. Works offline; pair iPads and iPhones.</p>
+        <p>For tutoring center owners, managers and tutors. Works offline; pair iPads, iPhones and Android devices.</p>
       </div>
       <a class="hd-more" href="/check/" aria-label="Learn more about Matdo Check">Learn more →</a>
     </header>
@@ -145,9 +145,11 @@ const roster = [
 
     <div class="hd-cta">
       <a class="btn btn-primary" href={APP_STORE_URL} rel="noopener">Try free on the App Store</a>
-      <p class="hd-soon">Google Play: coming soon</p>
+      {PLAY_STORE_LIVE
+        ? <a class="btn btn-primary" href={PLAY_STORE_URL} rel="noopener">Try free on Google Play</a>
+        : <p class="hd-soon">Google Play: coming soon</p>}
       <p class="hd-proof"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> on the App Store · 5 ratings · 7-day free trial, then from $2.99/month</p>
-      <p class="hd-proof">One plan covers every iPad and iPhone on your Apple Account · Records stay in your own iCloud</p>
+      <p class="hd-proof">One plan covers every device on your Apple Account or Google account · No ads, no analytics</p>
     </div>
   </section>
 
