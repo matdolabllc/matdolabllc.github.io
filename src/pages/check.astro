@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ProductHero from "../components/ProductHero.astro";
 import StoreBadges from "../components/StoreBadges.astro";
 import CheckTour from "../components/CheckTour.astro";
-import { APP_STORE_URL } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
 
 // The tutorial clips keep the same filenames every time they're re-cut, so a
 // returning visitor would be served the previous recording from cache. Bump
@@ -68,10 +68,10 @@ const useCases = [
 const priceIncludes = [
   "Check-in, dashboard & CSV export",
   "Unlimited attendees and classes",
-  "Every iPad and iPhone on your Apple Account",
-  "Multiple Devices sync through your own iCloud",
-  "Your data stays on your devices — always private",
-  "Works offline, no accounts",
+  "Every device on your Apple Account or Google account",
+  "Multiple Devices, to keep every device in step",
+  "No ads, no analytics — always private",
+  "Works offline, no Matdo account",
   "In English, Español, Português, 日本語, 한국어, 简体中文 and 繁體中文",
 ];
 
@@ -117,17 +117,17 @@ const plans = [
     name: "Matdo Check",
     description: "Check-in and attendance app for tutoring and enrichment centers, Sunday schools, clubs, and camps.",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "iOS, iPadOS",
+    operatingSystem: "iOS, iPadOS, Android",
     url: "https://matdolab.com/check/",
     downloadUrl: APP_STORE_URL,
     publisher: { "@id": "https://matdolab.com/#organization" },
     offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: "2.99", highPrice: "39.99", offerCount: 3 },
   }]}
   title="Matdo Check — Simple, reliable, easy setup"
-  description="Matdo Check is a simple, reliable check-in and attendance app for iPad and iPhone, for tutoring and enrichment centers, Sunday schools, clubs, and camps. Keep every device in step with Multiple Devices, in seven languages. 7-day free trial, then $2.99/month, $24.99/year, or a $39.99 lifetime license. Data stays on your devices and in your own iCloud."
+  description="Matdo Check is a simple, reliable check-in and attendance app for iPad, iPhone and Android, for tutoring and enrichment centers, Sunday schools, clubs, and camps. Keep every device in step with Multiple Devices, in seven languages. 7-day free trial, then $2.99/month, $24.99/year, or a $39.99 lifetime license. No ads, no analytics."
 >
   <!-- HERO -->
-<ProductHero name="Matdo Check" mark="/logos/matdo-check-mark.png" headline="Simple. Reliable. Easy setup." description="The calm way to check attendees in and out — for tutoring and enrichment centers, Sunday schools, clubs, and camps. On the iPad or iPhone you already have.">
+<ProductHero name="Matdo Check" mark="/logos/matdo-check-mark.png" headline="Simple. Reliable. Easy setup." description="The calm way to check attendees in and out — for tutoring and enrichment centers, Sunday schools, clubs, and camps. On the iPad, iPhone, or Android phone or tablet you already have.">
 <StoreBadges slot="downloads" vertical />
 <figure slot="video" class="video-frame reveal">
         <video
@@ -153,7 +153,7 @@ const plans = [
       <div class="sec-head center reveal">
         <span class="eyebrow">Quick tutorials</span>
         <h2>Tutorial Videos</h2>
-        <p>Step-by-step walk-throughs of how to use the app.</p>
+        <p>Step-by-step walk-throughs of how to use the app. Recorded on iPad; on Android a few steps differ, such as backing up to a folder instead of iCloud.</p>
         <nav class="tutorial-nav" aria-label="Tutorial groups">
           {tutorialGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
         </nav>
@@ -253,8 +253,11 @@ const plans = [
           ))}
         </ul>
         <StoreBadges class="price-badges" />
-        <p class="price-note">One subscription or purchase covers every iPad and iPhone signed in to the same Apple Account. A teacher's device on their own Apple Account needs its own plan.</p>
-        <p class="price-note">Start free — no card required. <a href={APP_STORE_URL} rel="noopener">Download Matdo Check on the App Store</a>.</p>
+        <p class="price-note">One subscription or purchase covers every iPad and iPhone signed in to the same Apple Account, or every Android device signed in to Google Play with the same Google account. A teacher's device on their own account needs its own plan. Plans bought on one platform don't carry over to the other.</p>
+        <p class="price-note">Multiple Devices syncs through your own iCloud on iPad and iPhone, and through Google Cloud, in a project run by Matdo Lab, on Android. It is off until you turn it on. See the Privacy Policy for <a href="/privacy/check/">iPhone &amp; iPad</a> or <a href="/privacy/check-android/">Android</a>.</p>
+        <p class="price-note">Start free — no card required. {PLAY_STORE_LIVE
+          ? <>Download Matdo Check on the <a href={APP_STORE_URL} rel="noopener">App Store</a> or <a href={PLAY_STORE_URL} rel="noopener">Google Play</a>.</>
+          : <><a href={APP_STORE_URL} rel="noopener">Download Matdo Check on the App Store</a>. Coming soon to Google Play.</>}</p>
       </div>
     </div>
   </section>

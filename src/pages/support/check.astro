@@ -4,47 +4,78 @@ import Layout from "../../layouts/Layout.astro";
 
 // Support page — this is the URL given to App Store Connect as the app's
 // Support URL, so it must stay reachable at /support and must name a real
-// contact channel. Keep the answers in sync with the shipped app: the pricing
+// contact channel. Keep the answers in sync with the shipped apps: the pricing
 // below mirrors src/pages/check.astro, and the data claims mirror
-// src/pages/privacy/check.astro.
+// src/pages/privacy/check.astro (iOS) and src/pages/privacy/check-android.astro.
+//
+// Answers that differ by platform give the iPad/iPhone answer, then the
+// Android one. Android answers follow matdo-check-android 1.5.0 (16): backups
+// go to a folder chosen in Export → Daily Backup, Multiple Devices syncs
+// through Matdo Lab's Firebase project and joins with an 8-character code, and
+// the app needs Android 15 (minSdk 35).
 const EMAIL = "matdo@matdolab.com";
+
+const ios = (t: string) => `<strong>iPad and iPhone:</strong> ${t}`;
+const android = (t: string) => `<strong>Android:</strong> ${t}`;
+const both = (i: string, a: string) => `${ios(i)}<br /><br />${android(a)}`;
 
 const faqs = [
   {
     q: "How do I use a feature in Matdo Check?",
-    a: 'Every task — check in, add attendees, import or export a CSV, set a PIN — has a short how-to video on the <a href="/check/#how">Matdo Check page</a>.',
+    a: 'Every task — check in, add attendees, import or export a CSV, set a PIN — has a short how-to video on the <a href="/check/#how">Matdo Check page</a>. The videos are recorded on iPad; the Android app works the same way, apart from backups and Multiple Devices.',
+  },
+  {
+    q: "Which devices does Matdo Check run on?",
+    a: both(
+      "iPad, and from version 1.3 iPhone too, with screens sized for a phone. It needs iOS 17 or later: the iPhone XS, XR, SE (2nd generation) and every iPhone since.",
+      "Android phones and tablets running Android 15 or later, from Google Play.",
+    ),
   },
   {
     q: "Where is my attendance data stored?",
-    a: 'On your iPad or iPhone. With Automatic Backup to iCloud on, which is the default, a daily backup and a spreadsheet for each month also go to your own Apple Account in iCloud. With Multiple Devices on, records sync through that same iCloud to your other devices and to the people you invite. We do not receive, store, or have access to any of it. See the <a href="/privacy/check/">Privacy Policy</a> for details.',
-  },
-  {
-    q: "Does Matdo Check work on iPhone?",
-    a: "Yes. From version 1.3, Matdo Check runs on iPhone as well as iPad, with screens sized for a phone. It needs iOS 17 or later: the iPhone XS, XR, SE (2nd generation) and every iPhone since.",
+    a: both(
+      'On your iPad or iPhone. With Automatic Backup to iCloud on, which is the default, a daily backup and a spreadsheet for each month also go to your own Apple Account in iCloud. With Multiple Devices on, records sync through that same iCloud to your other devices and to the people you invite. We do not receive, store, or have access to any of it. See the <a href="/privacy/check/">Privacy Policy</a>.',
+      'On your phone or tablet, with a daily backup on the device and, if you choose a folder, a copy there — Google Drive, for example. With Multiple Devices off, we never receive your records. With it on, they sync through Google Cloud in a project run by Matdo Lab, and we store them on your center\'s behalf until you ask us to delete them. See the <a href="/privacy/check-android/">Privacy Policy for Android</a>.',
+    ),
   },
   {
     q: "How do I use Matdo Check on more than one device?",
-    a: "Open Settings (the gear on the kiosk) and choose Multiple Devices. Devices signed in to your Apple ID sync straight away. To add a teacher on their own Apple ID, add a device on the first device to show an invite code; on the teacher's device, choose Join My Existing Center and scan it. The camera is used only to read that code. From the same page you can rename a device, make another the primary, or remove its access.",
+    a: both(
+      "Open Settings (the gear on the kiosk) and choose Multiple Devices. Devices signed in to your Apple ID sync straight away. To add a teacher on their own Apple ID, add a device on the first device to show an invite code; on the teacher's device, choose Join My Existing Center and scan it. The camera is used only to read that code. From the same page you can rename a device, make another the primary, or remove its access.",
+      "Open Settings and choose Multiple Devices, then sign in with Google and turn it on. On another device signed in to the same Google account, install Matdo Check, set up the center, and turn it on there too. For a device on a different Google account, such as a teacher's own tablet, tap Get an Invite Code on a device already in the center, then type the 8-character code on the new device and tap Join. A code works for 24 hours, and anyone who has it can join, so show it only to your staff.",
+    ),
   },
   {
     q: "Do I need a separate subscription for each device?",
-    a: "No. One subscription or purchase covers every iPad and iPhone signed in to the same Apple Account. A teacher's device on their own Apple Account needs its own plan, and starts with its own 7-day free trial.",
+    a: both(
+      "No. One subscription or purchase covers every iPad and iPhone signed in to the same Apple Account. A teacher's device on their own Apple Account needs its own plan, and starts with its own 7-day free trial.",
+      "No. One subscription or purchase covers every phone and tablet signed in to Google Play with the same Google account. A device on another Google account needs its own plan, even if it has joined your center through Multiple Devices.",
+    ) + "<br /><br />A plan bought on one platform doesn't carry over to the other.",
   },
   {
     q: "How do I manage or cancel my subscription?",
-    a: "Apple handles all purchases. On your iPad or iPhone, open Settings, tap your name, then Subscriptions, and choose Matdo Check. Refunds are requested from Apple at reportaproblem.apple.com.",
+    a: both(
+      "Apple handles all purchases. On your iPad or iPhone, open Settings, tap your name, then Subscriptions, and choose Matdo Check. Refunds are requested from Apple at reportaproblem.apple.com.",
+      'Google Play handles all purchases. Open the Play Store, tap your profile picture, then Payments &amp; subscriptions, then Subscriptions, and choose Matdo Check. Uninstalling the app does not cancel a subscription. For a refund, ask Google Play, or email us with your order number, which starts with "GPA.".',
+    ),
   },
   {
     q: "I lost my device, or I am setting up a new one.",
-    a: "Automatic Backup to iCloud is on by default and keeps a daily copy in your own Apple Account. On the new iPad or iPhone, sign in to the same Apple Account and install Matdo Check; when it first opens, it offers to restore the latest backup. Each device keeps its own backup, and the restore list says which device made each one. Each month's attendance is also in iCloud Drive, under Matdo Check, then Monthly Attendance. Purchases restore with Restore Purchases in the app, using the same Apple Account.",
+    a: both(
+      "Automatic Backup to iCloud is on by default and keeps a daily copy in your own Apple Account. On the new iPad or iPhone, sign in to the same Apple Account and install Matdo Check; when it first opens, it offers to restore the latest backup. Each device keeps its own backup, and the restore list says which device made each one. Each month's attendance is also in iCloud Drive, under Matdo Check, then Monthly Attendance. Purchases restore with Restore Purchases in the app, using the same Apple Account.",
+      "Backups leave the device only if you choose a folder for them: open the instructor panel, then Export, and under Daily Backup tap Choose Folder — a Google Drive folder is a good choice. On the new device, install Matdo Check; when it first opens, choose Restore a Backup and pick that folder. It can also restore a backup made on iPad or iPhone. If you use Multiple Devices, turning it on with the same Google account brings the center's records across. Purchases restore with Restore Purchase in the app, using the same Google account in the Play Store.",
+    ),
   },
   {
     q: "I forgot the instructor PIN.",
-    a: "On the PIN prompt, tap Forgot PIN?, choose a new PIN, and confirm with Face ID or the device's passcode — the code that unlocks the iPad or iPhone, not the instructor PIN.",
+    a: both(
+      "On the PIN prompt, tap Forgot PIN?, choose a new PIN, and confirm with Face ID or the device's passcode — the code that unlocks the iPad or iPhone, not the instructor PIN.",
+      "On the PIN prompt, tap Forgot PIN?, choose a new PIN, and confirm with your fingerprint, face, or the device's screen lock — not the instructor PIN.",
+    ),
   },
   {
     q: "Something is broken, or I have an idea.",
-    a: "Email us. Tell us what you were doing and what happened — we read every message.",
+    a: "Email us. Tell us what you were doing, what happened, and whether it was on iPad, iPhone, or Android — we read every message.",
   },
 ];
 ---
@@ -87,7 +118,8 @@ const faqs = [
       </dl>
 
       <p class="alt">
-        <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a>
+        iPad and iPhone: <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a><br />
+        Android: <a href="/privacy/check-android/">Privacy Policy</a> · <a href="/terms/check-android/">Terms of Use</a>
       </p>
 
       <a class="back-link" href="/check/"><span aria-hidden="true">←</span> Back to Matdo Check</a>
