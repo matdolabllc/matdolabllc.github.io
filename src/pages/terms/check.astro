@@ -1,5 +1,6 @@
 ---
 import LegalProductTabs from "../../components/LegalProductTabs.astro";
+import LegalPlatformTabs from "../../components/LegalPlatformTabs.astro";
 import Layout from "../../layouts/Layout.astro";
 
 // LEGAL DOCUMENT — treat edits with care.
@@ -95,6 +96,7 @@ const tiers = [
   <section class="doc-head">
     <div class="wrap doc-wrap">
       <LegalProductTabs product="check" document="terms" />
+      <LegalPlatformTabs product="check" document="terms" platform="ios" />
       <span class="eyebrow">Legal</span>
       <h1>Terms of Use</h1>
       <p class="doc-sub">Matdo Check for iPad and iPhone</p>

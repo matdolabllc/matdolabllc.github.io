@@ -1,0 +1,642 @@
+---
+import LegalProductTabs from "../../components/LegalProductTabs.astro";
+import LegalPlatformTabs from "../../components/LegalPlatformTabs.astro";
+import Layout from "../../layouts/Layout.astro";
+
+// LEGAL DOCUMENT — treat edits with care.
+//
+// Matdo Check for Android. Written by hand from terms/check.astro (the iOS
+// Terms, effective 29 Oct 2026) and from the app's code in the sibling repo
+// matdo-check-android (1.5.0, versionCode 16, the build submitted to Google
+// Play on 1 Dec 2026). The Android app has no in-app Terms screen yet; when
+// it gets one, it must say what this page says. This URL is the Terms link
+// under Play Console > App content > Trader status.
+//
+// Differences from iOS that this page depends on — keep them in step with
+// the app:
+//  - Google Play, not Apple, sells the App. There is no Apple EULA and no
+//    third-party-beneficiary clause; Google Play's Terms of Service apply
+//    alongside these Terms (section 5).
+//  - Multiple Devices syncs through Cloud Firestore in Matdo Lab's own
+//    Firebase project, so part of the App IS a hosted service (sections 4,
+//    11). The privacy policy (privacy/check-android.astro, sections 9 and 16)
+//    describes the data side; this page describes the service side.
+//  - The free week is timed by the App on the Device (LicenseController:
+//    earliest of the saved date, the install date and the oldest record);
+//    neither subscription carries a Play free-trial offer (section 12).
+//  - Switching between Monthly and Yearly uses Play's WITH_TIME_PRORATION:
+//    the change takes effect at once, both ways (section 13).
+//  - A Lifetime purchase does not cancel a live subscription; the App sends
+//    the person to Play to cancel it first (section 14).
+//  - A subscription stays unlocked offline only through its next billing day
+//    (SavedEntitlement.paidThrough); Lifetime stays unlocked for good.
+//  - Google Play lets the developer refund orders, so section 16 says we may,
+//    unlike the iOS page.
+//  - No PIN recovery code on Android, and the App cannot open the iOS 1.0
+//    PIN-sealed backups (RestoreService: RestoreError.Encrypted).
+//
+// Owner decisions carried over from terms/check.astro (30 Aug 2026):
+// GOVERNING_STATE is Indiana; the section 20 cap is "greatest of trailing 12
+// months / total ever paid / $100"; POSTAL_ADDRESS stays empty on purpose, so
+// section 25 omits the "Post" row. Read the notes in terms/check.astro before
+// changing any of them.
+const COMPANY = "Matdo Lab LLC";
+const EMAIL = "matdo@matdolab.com";
+const POSTAL_ADDRESS = "";
+const BUSINESS_LOCATION = "West Lafayette, Indiana, United States";
+const GOVERNING_STATE = "Indiana";
+
+const EFFECTIVE = "1 December 2026";
+
+const toc = [
+  ["s1", "Introduction and acceptance"],
+  ["s2", "Summary"],
+  ["s3", "Definitions"],
+  ["s4", "What Matdo Check is"],
+  ["s5", "Google Play, and which terms prevail"],
+  ["s6", "Licence"],
+  ["s7", "Your franchise or licensing agreement"],
+  ["s8", "Permitted use and restrictions"],
+  ["s9", "Your responsibilities"],
+  ["s10", "Attendee Records and privacy"],
+  ["s11", "Multiple Devices"],
+  ["s12", "The free trial"],
+  ["s13", "Subscriptions, renewal, and cancellation"],
+  ["s14", "The Lifetime purchase"],
+  ["s15", "Prices, taxes, and changes"],
+  ["s16", "Refunds"],
+  ["s17", "Availability, updates, and support"],
+  ["s18", "Intellectual property"],
+  ["s19", "Disclaimer of warranties"],
+  ["s20", "Limitation of liability"],
+  ["s21", "Indemnity"],
+  ["s22", "Term and termination"],
+  ["s23", "Governing law and disputes"],
+  ["s24", "Changes to these Terms"],
+  ["s25", "Contact"],
+];
+
+const summary = [
+  "Matdo Check is licensed software that runs on your own Android phone or tablet. Its one hosted part, Multiple Devices, is off unless you switch it on.",
+  "It is an independent product, not affiliated with, endorsed by, or connected to Kumon or any other franchise brand.",
+  "Checking that your use of the App complies with any franchise or licensing agreement is your responsibility, not ours.",
+  "Your attendance records stay on your device unless you switch on Multiple Devices. Keeping backups is up to you; we can restore nothing from the device.",
+  "Google Play processes every purchase and renewal. We never see payment details.",
+  "The App is provided as-is. It is an operational register, not a system of legal record.",
+];
+
+const tiers = [
+  ["Monthly", "$2.99 per month", "Auto-renewing subscription."],
+  ["Yearly", "$24.99 per year", "Auto-renewing subscription. You can switch between Monthly and Yearly."],
+  ["Lifetime", "$39.99 once", "A single purchase. No subscription and no expiry."],
+];
+---
+
+<Layout
+  title="Terms of Use — Matdo Check for Android"
+  description="The Matdo Check for Android terms of use. Licensed software that runs on your own Android phone or tablet, sold through Google Play. Covers the licence, Multiple Devices, franchise responsibility, subscriptions and renewal, refunds, and the as-is warranty position."
+>
+  <!-- MASTHEAD -->
+  <section class="doc-head">
+    <div class="wrap doc-wrap">
+      <LegalProductTabs product="check" document="terms" />
+      <LegalPlatformTabs product="check" document="terms" platform="android" />
+      <span class="eyebrow">Legal</span>
+      <h1>Terms of Use</h1>
+      <p class="doc-sub">Matdo Check for Android</p>
+
+      <dl class="doc-meta">
+        <div><dt>Effective</dt><dd><time datetime="2026-12-01">{EFFECTIVE}</time></dd></div>
+        <div><dt>Publisher</dt><dd>{COMPANY}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="doc-body">
+    <div class="wrap doc-wrap">
+      <nav class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">Contents</h2>
+        <ol>
+          {toc.map(([id, label]) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <article class="doc">
+        <!-- 1 -->
+        <h2 id="s1">1. Introduction and acceptance</h2>
+        <p>
+          These Terms of Use (the <strong>“Terms”</strong>) govern your use of the Matdo Check application for Android phones and tablets (the <strong>“App”</strong>), published by {COMPANY} (<strong>“Matdo”</strong>, <strong>“we”</strong>, <strong>“us”</strong>, <strong>“our”</strong>), including the Multiple Devices service described in section 11.
+        </p>
+        <p>
+          By downloading, installing, or using the App, you agree to these Terms. If you do not agree to them, do not use the App. If you are agreeing on behalf of a tutoring center, school, place of worship, club, camp, or other organisation, you confirm that you have authority to bind that organisation, and <strong>“you”</strong> means both you and it.
+        </p>
+        <p>
+          How the App handles personal information is described separately in our <a href="/privacy/check-android/">Privacy Policy for Android</a>, which forms part of these Terms. Matdo Check for iPad and iPhone has its <a href="/terms/check/">own Terms of Use</a>.
+        </p>
+        <p>
+          These Terms are written in English. The App can be used in several languages, but these Terms are published only in English, and the English version governs.
+        </p>
+
+        <!-- 2 -->
+        <h2 id="s2">2. Summary</h2>
+        <div class="callout">
+          <p class="callout-label">Non-binding summary</p>
+          <ul>
+            {summary.map((s) => <li>{s}</li>)}
+          </ul>
+          <p class="callout-note">
+            This summary is provided for clarity. It is not a substitute for the full Terms, and in the event of any inconsistency the numbered sections below prevail.
+          </p>
+        </div>
+
+        <!-- 3 -->
+        <h2 id="s3">3. Definitions</h2>
+        <dl class="defs">
+          <dt>App</dt>
+          <dd>The Matdo Check application for Android, including any update, patch, or new version we make available through Google Play.</dd>
+          <dt>Attendee Records</dt>
+          <dd>
+            The data a Center enters into or generates within the App: attendee names; optional telephone number, grade and student number; check-in and check-out times, with the location name and any note recorded with them; the Center's name; and the log of corrections staff make to times.
+          </dd>
+          <dt>Center</dt>
+          <dd>
+            The tutoring center, school, place of worship, club, camp, or other organisation that installs and operates the App on its own devices.
+          </dd>
+          <dt>Device</dt>
+          <dd>The Android phone or tablet on which the App is installed.</dd>
+          <dt>Google Account</dt>
+          <dd>The Google account signed in to the Google Play Store on a Device, which holds any purchase or subscription, or the Google account signed in to Multiple Devices, as the context requires.</dd>
+          <dt>Licence</dt>
+          <dd>The right to use the App granted in section 6, whether under the free trial, a subscription, or the Lifetime purchase.</dd>
+          <dt>Multiple Devices</dt>
+          <dd>The optional feature described in section 11, which syncs a Center's Attendee Records between its Devices through a cloud service we operate.</dd>
+          <dt>Google</dt>
+          <dd>Google LLC and its affiliates, which distribute the App through Google Play and process every purchase made through it.</dd>
+        </dl>
+
+        <!-- 4 -->
+        <h2 id="s4">4. What Matdo Check is</h2>
+        <p>
+          Matdo Check is a local attendance register for learning centers. It records check-ins and check-outs on your Device, keeps a roster, and exports that record as spreadsheets. That is the whole of what it does.
+        </p>
+        <p>
+          It is licensed software that runs on your Device. With Multiple Devices off, it works without a network connection apart from Google Play's purchase checks, we hold no copy of your Attendee Records, and we have no technical means of retrieving them from a Device. <strong>Multiple Devices is the one hosted part of the App</strong>: when you switch it on, we store your Center's Attendee Records in our cloud project so that your Devices can share them (section 11).
+        </p>
+        <div class="notice">
+          <p>
+            <strong>Independence.</strong> Matdo Check is an independent product. It is not affiliated with, endorsed by, sponsored by, or connected to Kumon or any other franchise brand, and no such brand has reviewed or approved it. Any reference to a franchise brand on this Site or in the App is descriptive only, and every trade mark remains the property of its owner.
+          </p>
+        </div>
+
+        <!-- 5 -->
+        <h2 id="s5">5. Google Play, and which terms prevail</h2>
+        <p>
+          The App is distributed through Google Play. Your use of Google Play, including every purchase, renewal, and refund made through it, is also governed by the <a href="https://play.google.com/about/play-terms/" rel="noopener">Google Play Terms of Service</a> and Google's other policies (together, the <strong>“Google Play Terms”</strong>). Where a provision of these Terms conflicts with the Google Play Terms on a matter they govern, such as billing, cancellation, or refunds, the Google Play Terms prevail to the extent of the conflict, and the remainder of these Terms continues in force.
+        </p>
+        <p>These Terms are between you and us alone. Accordingly:</p>
+        <ul>
+          <li>Google is not a party to these Terms and has no obligation to furnish maintenance or support for the App.</li>
+          <li>We, not Google, are responsible for the App and its content, and for addressing any claim relating to it.</li>
+          <li>Multiple Devices runs on Google Cloud services that we have chosen and pay for. Google provides them to us, not to you, and your relationship in respect of Multiple Devices is with us.</li>
+        </ul>
+
+        <!-- 6 -->
+        <h2 id="s6">6. Licence</h2>
+        <p>
+          Subject to these Terms and to a Licence being active, we grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the App on Android devices that you own or control, as permitted by the Google Play Terms.
+        </p>
+        <p>
+          <strong>A Licence belongs to one Google Account, not one Center.</strong> This follows from how Google Play sells subscriptions and one-time purchases: a purchase unlocks the App on every Device signed in to the Google Play Store with the Google Account that made it. A Center running the App on several Devices must sign them all in to that Google Account, or buy a Licence for each Google Account it uses. Joining a Center through Multiple Devices does not share a Licence with the joining Device.
+        </p>
+        <p>
+          Nothing in this section transfers ownership of the App to you. What you acquire is a licence to use it.
+        </p>
+
+        <!-- 7 -->
+        <h2 id="s7">7. Your franchise or licensing agreement</h2>
+        <p>
+          Many Centers operate under a franchise, licensing, or affiliation agreement that governs which tools they may use and how attendee data must be handled.
+        </p>
+        <p>
+          <strong>Confirming that your use of the App complies with any such agreement is your responsibility, not ours.</strong> We do not review those agreements, we are not a party to them, and we make no representation that the App is permitted under any of them. If your agreement restricts third-party software, restricts where student data may be stored (including in a cloud service such as Multiple Devices), or requires prior approval of tools, obtain that clearance before entering attendee details into the App or switching Multiple Devices on.
+        </p>
+
+        <!-- 8 -->
+        <h2 id="s8">8. Permitted use and restrictions</h2>
+        <p>You may use the App to record and manage attendance for your own Center. You may not:</p>
+        <ul>
+          <li>copy, modify, translate, or create derivative works of the App, except as permitted by law that cannot be excluded by agreement;</li>
+          <li>reverse engineer, decompile, or disassemble the App, or attempt to derive its source code, except to the extent that applicable law expressly permits it despite this restriction;</li>
+          <li>rent, lease, lend, sell, sublicense, or otherwise transfer the App or your Licence, or make it available to any third party as a service;</li>
+          <li>circumvent, disable, or interfere with the instructor PIN, the Device screen-lock gate, the correction log, the free-trial timing, or the licence check, use a code issued for Google Play's app review, or use the App with any tool designed to do any of these;</li>
+          <li>access or attempt to access Multiple Devices other than through the App, access another Center's records, probe or overload our cloud project, or use it to store anything other than your Center's Attendee Records;</li>
+          <li>remove or obscure any proprietary notice in the App; or</li>
+          <li>use the App unlawfully, or to record information about a person where you lack a lawful basis to do so.</li>
+        </ul>
+
+        <!-- 9 -->
+        <h2 id="s9">9. Your responsibilities</h2>
+        <p>Because the App runs on your own Devices and your own Google Accounts, several things sit with you and cannot sit with us:</p>
+        <dl class="defs">
+          <dt>Backups</dt>
+          <dd>
+            The App keeps a daily backup on the Device, but those copies are deleted with the App, and the App is excluded from Android's own device backup. <strong>Keeping a copy off the Device</strong> — by choosing a backup folder in the App, such as one on Google Drive or a USB drive, or by saving the monthly spreadsheets — <strong>is your responsibility.</strong> With Multiple Devices off, we hold no copy of your Attendee Records and can restore nothing. Multiple Devices is a way of sharing records between Devices, not a backup: a deletion or correction on one Device is synced to the others.
+          </dd>
+          <dt>The instructor PIN</dt>
+          <dd>
+            Choosing a PIN that is not easily guessed, limiting who knows it, and remembering it are your responsibility. A forgotten PIN can be replaced on the Device by anyone who passes the Device's fingerprint, face unlock, or screen lock, so the screen lock protects the instructor screens too. The App cannot open backups made by version 1.0 of Matdo Check for iPad and iPhone that were locked with a PIN and recovery code.
+          </dd>
+          <dt>Your Google Accounts</dt>
+          <dd>
+            Keeping secure the Google Accounts used for purchases, for the backup folder, and for Multiple Devices is your responsibility. If you use Multiple Devices, anyone holding a live join code can join your Center and read and change its records, so show codes only to your staff and remove any Device you don't recognise.
+          </dd>
+          <dt>The Device itself</dt>
+          <dd>
+            Protecting the Device with a screen lock, keeping its operating system current, and controlling physical access to a Device that stands on a counter are your responsibility.
+          </dd>
+          <dt>Accuracy of the record</dt>
+          <dd>
+            Attendance is recorded from what is entered on the Device. Reviewing and correcting the record is your responsibility; the App provides the correction log for exactly that purpose.
+          </dd>
+        </dl>
+
+        <!-- 10 -->
+        <h2 id="s10">10. Attendee Records and privacy</h2>
+        <p>
+          With Multiple Devices off, Attendee Records stay on your Device and are not transmitted to us. They leave the Device only when your staff send them somewhere: by choosing a backup folder, which may be in a cloud storage service under your own account, or by sharing a monthly spreadsheet. The App does not encrypt either. With Multiple Devices on, Attendee Records are also stored in our cloud project, as described in section 11.
+        </p>
+        <p>
+          As between you and us, the Center is the controller of Attendee Records. Where we store them for Multiple Devices, we do so only on the Center's behalf and on its instructions, as its processor. You are responsible for meeting your own obligations to attendees and their parents or guardians, including any notice, consent, retention, and access requirements imposed by law, by a franchise agreement, or by your own policies — and, before switching Multiple Devices on, any notice or consent required for attendee details to be stored in a cloud service. Removing an attendee in the App takes them off the roster but keeps their past Attendee Records; meeting a request to erase an attendee's records entirely is your responsibility, and we will help with records stored through Multiple Devices.
+        </p>
+        <p>
+          Full detail is in the <a href="/privacy/check-android/">Privacy Policy for Android</a>.
+        </p>
+
+        <!-- 11 -->
+        <h2 id="s11">11. Multiple Devices</h2>
+        <p>
+          <strong>Multiple Devices is off unless a member of staff switches it on</strong> in Settings. It keeps several Android phones and tablets in step for one Center, by syncing its Attendee Records through Google Cloud Firestore in a cloud project operated by us. Using it requires signing in with a Google Account and a network connection. It is included with every Licence at no extra charge.
+        </p>
+        <p>
+          While it is on, we store the Center's Attendee Records and the details of its member Devices and Google Accounts, as set out in section 9 of the Privacy Policy, and we use them only to provide Multiple Devices to the Center, to keep it secure, and to fix problems with it.
+        </p>
+        <p>
+          <strong>Multiple Devices is provided on a reasonable-efforts basis, without a defined level of availability.</strong> Syncing can be delayed or interrupted by network conditions, by Google, or by maintenance, and a Device that is offline syncs when it next connects. Each Device keeps its own copy of the records and its check-in screen keeps working while sync is unavailable.
+        </p>
+        <p>
+          We may change how Multiple Devices works, and we may suspend a Center's access to it if that is needed to protect the service, other Centers, or the records, or if these Terms are materially breached. We may discontinue Multiple Devices altogether, but if we do we will give at least 30 days' notice where practicable, and the records on each Device remain there.
+        </p>
+        <p>
+          Switching Multiple Devices off, or leaving a Center, stops syncing on that Device and keeps its records on it. <strong>It does not delete the Center's records from our cloud project.</strong> To have them deleted, the Google Account that set up the Center can write to us from that account's email address, and we will delete them within 30 days, as the Privacy Policy describes.
+        </p>
+
+        <!-- 12 -->
+        <h2 id="s12">12. The free trial</h2>
+        <p>
+          Matdo Check is free to download and fully functional for <strong>seven days</strong>. No payment details are required to begin, and Google Play is not asked for anything until you choose a plan.
+        </p>
+        <p>
+          The trial is timed by the App on the Device, from the earliest of when the App was installed and the oldest record in the Center's data. Setting the Device's date back does not extend it, and reinstalling the App and restoring a backup does not restart it. The free trial is offered once per Center; using the App in a way designed to obtain further trial periods is a breach of section 8.
+        </p>
+        <p>
+          When the trial ends without a purchase, the check-in screen is replaced by a purchase screen. <strong>Locking does not delete or withhold your data.</strong> Your roster, attendance history, backups, and the monthly spreadsheets all remain reachable, so a Center that decides not to buy can still retrieve its records.
+        </p>
+
+        <!-- 13 -->
+        <h2 id="s13">13. Subscriptions, renewal, and cancellation</h2>
+        <p>Matdo Check is offered on the following terms:</p>
+        <dl class="defs">
+          {tiers.map(([name, price, note]) => (
+            <>
+              <dt>{name} — {price}</dt>
+              <dd>{note}</dd>
+            </>
+          ))}
+        </dl>
+        <p>
+          Monthly and Yearly are <strong>auto-renewing subscriptions</strong>. Payment is charged to the payment method on your Google Account when you confirm the purchase. A subscription renews automatically at the end of each period, and Google Play charges for each renewal, until it is cancelled. Neither subscription includes a free trial offer from Google Play; the free trial is the one described in section 12.
+        </p>
+        <p>
+          You can cancel a subscription at any time in the Google Play Store, under <strong>Payments &amp; subscriptions</strong>, or from the App's Licence settings, which opens that page. Uninstalling the App does not cancel a subscription. Cancelling stops the next renewal; it does not end the period you have already paid for, and access continues until that period expires.
+        </p>
+        <p>
+          You can move between Monthly and Yearly from the App. The change takes effect immediately, and Google Play credits the unused time on your current plan towards the new one, under its own rules.
+        </p>
+        <p>
+          A Device must reach Google Play from time to time to confirm a subscription. A subscribed Device that stays offline remains unlocked through the subscription's next billing day; after that, it must connect to Google Play once to continue.
+        </p>
+
+        <!-- 14 -->
+        <h2 id="s14">14. The Lifetime purchase</h2>
+        <p>
+          The Lifetime option is a single purchase that unlocks the App, with no subscription and no expiry, on every Device signed in to the Google Play Store with the Google Account that bought it. On another Device, sign in with that Google Account and use <strong>Restore Purchase</strong> on the purchase screen or in the Licence settings.
+        </p>
+        <p>
+          <strong>“Lifetime” means the lifetime of the product, not a guarantee of perpetual future development.</strong> It entitles you to the App as it stands and to updates we release for it, for as long as we publish it and Google Play distributes it. It does not oblige us to publish the App indefinitely, to support future Android versions without limit, or to include separately sold future products.
+        </p>
+        <p>
+          A Lifetime purchase takes precedence over any subscription on the same Google Account, but Google Play treats them as separate purchases: <strong>buying Lifetime does not cancel a subscription</strong>. Cancel the subscription in the Google Play Store, as described in section 13, so that it does not renew; the App asks you to do so before it offers Lifetime to a subscriber.
+        </p>
+
+        <!-- 15 -->
+        <h2 id="s15">15. Prices, taxes, and changes</h2>
+        <p>
+          Prices are shown in the App and by Google Play before purchase, in your local currency where Google Play supports it. Prices stated in these Terms are in United States dollars and are indicative; <strong>the price Google Play shows at the moment of purchase is the price that applies</strong>.
+        </p>
+        <p>
+          Prices are inclusive or exclusive of tax according to Google Play's rules for your country. Google collects and remits tax where it is required to do so.
+        </p>
+        <p>
+          We may change prices for new purchases at any time. For an existing subscription, a price increase does not take effect until Google Play has given you notice in accordance with its rules and, where those rules require, obtained your agreement; if you do not agree, the subscription does not renew at the new price.
+        </p>
+
+        <!-- 16 -->
+        <h2 id="s16">16. Refunds</h2>
+        <p>
+          <strong>Google Play processes every purchase, and we never see your payment details.</strong> Refunds are governed by <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play's refund policies</a>. Shortly after a purchase you can usually request a refund from Google Play directly; after that, you can ask Google Play or write to us.
+        </p>
+        <p>
+          If you write to us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your Google Play order number (it begins “GPA.” and is in your Google Play order history and receipt email), we will consider a refund in good faith and, where we grant one, issue it through Google Play. Refunding a subscription ends it. Nothing in this section limits any consumer right you have that cannot be excluded by agreement.
+        </p>
+        <p>
+          If you believe the App is defective, please write to us in any case. We would rather fix the problem.
+        </p>
+
+        <!-- 17 -->
+        <h2 id="s17">17. Availability, updates, and support</h2>
+        <p>
+          We may release updates that add, change, or remove features. Whether an update installs automatically is governed by your Device and Google Play settings. We may cease publishing the App, or cease supporting a particular Android version, on reasonable notice where notice is practicable. Section 11 applies to Multiple Devices.
+        </p>
+        <p>
+          Support is provided by email at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We aim to respond promptly, but these Terms do not commit us to a defined response time or service level. Google has no obligation to furnish support for the App.
+        </p>
+
+        <!-- 18 -->
+        <h2 id="s18">18. Intellectual property</h2>
+        <p>
+          The App, its source code, design, interface, and the Matdo and Matdo Check names and logos are owned by {COMPANY} and protected by intellectual property law. These Terms grant you a licence to use the App and nothing more. Android and Google Play are trade marks of Google LLC.
+        </p>
+        <p>
+          Your Attendee Records are yours. We claim no ownership of anything you enter into the App, and the only use we make of records stored through Multiple Devices is the one described in section 11.
+        </p>
+        <p>
+          If you send us feedback or a feature suggestion, we may use it without obligation or payment to you. Please do not send us anything you consider confidential.
+        </p>
+
+        <!-- 19 -->
+        <h2 id="s19">19. Disclaimer of warranties</h2>
+        <p>
+          <strong>The App, including Multiple Devices, is provided “as is” and “as available”, without warranties of any kind.</strong> To the maximum extent permitted by law, we disclaim all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement, and any warranty that the App or Multiple Devices will be uninterrupted, timely, secure, or error-free, or that records will sync without delay or loss.
+        </p>
+        <div class="notice">
+          <p>
+            <strong>The App is an operational register, not a system of legal record.</strong> It is designed to run a front counter, and it should not be relied upon as the authoritative record in a custody dispute, a billing dispute, a regulatory inspection, or any legal proceeding. Keep whatever independent record your obligations require.
+          </p>
+        </div>
+        <p>
+          Some jurisdictions do not allow the exclusion of implied warranties, so some of the above may not apply to you. Nothing in these Terms excludes or limits a right you have under consumer protection law that cannot be excluded or limited by agreement.
+        </p>
+
+        <!-- 20 -->
+        <h2 id="s20">20. Limitation of liability</h2>
+        <p>
+          To the maximum extent permitted by law, {COMPANY} is not liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, nor for lost profits, lost business, lost goodwill, <strong>lost, corrupted, or unsynced records, missed or mis-recorded attendance, or any decision made from the data</strong>, arising out of or relating to the App, Multiple Devices, or these Terms, whether in contract, tort, or otherwise, and whether or not we were advised of the possibility.
+        </p>
+        <p>
+          To the maximum extent permitted by law, our total aggregate liability arising out of or relating to the App, Multiple Devices, or these Terms is limited to <strong>the greatest of: the amounts you paid for the App in the twelve months preceding the event giving rise to the claim; the total amount you have paid for the App; or one hundred United States dollars</strong>.
+        </p>
+        <p>
+          These limits apply even if a remedy fails of its essential purpose. Nothing in this section limits liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for any other liability that cannot lawfully be limited. Some jurisdictions do not allow certain limitations, so some of the above may not apply to you.
+        </p>
+
+        <!-- 21 -->
+        <h2 id="s21">21. Indemnity</h2>
+        <p>
+          You agree to indemnify and hold harmless {COMPANY} against any claim, loss, or expense (including reasonable legal fees) arising out of your use of the App in breach of these Terms, your entry or storage of attendee information without a lawful basis or a required notice or consent, or your use of the App in breach of a franchise, licensing, or similar agreement to which you are subject.
+        </p>
+
+        <!-- 22 -->
+        <h2 id="s22">22. Term and termination</h2>
+        <p>
+          These Terms apply from the moment you first use the App and continue until terminated.
+        </p>
+        <p>
+          You may terminate at any time by cancelling any subscription in the Google Play Store and uninstalling the App from your Devices. We may suspend or terminate your Licence, or your access to Multiple Devices, if you materially breach these Terms, in particular section 8.
+        </p>
+        <p>
+          <strong>Uninstalling the App deletes its database, its on-Device backups, and its settings.</strong> Export anything you need to keep before you do. Copies in a backup folder you chose, and spreadsheets you shared, remain where you put them. Records stored through Multiple Devices remain in our cloud project until the Center asks us to delete them, as described in section 11 and the <a href="/privacy/check-android/">Privacy Policy</a>.
+        </p>
+        <p>
+          Sections 10, 16, and 18 to 23, and the deletion terms in section 11, survive termination.
+        </p>
+
+        <!-- 23 -->
+        <h2 id="s23">23. Governing law and disputes</h2>
+        <p>
+          These Terms are governed by the laws of the State of {GOVERNING_STATE}, United States, without regard to its conflict of laws rules, and the courts located in {GOVERNING_STATE} have jurisdiction over any dispute arising out of them.
+        </p>
+        <p>
+          If you are a consumer resident in the European Economic Area, the United Kingdom, or another jurisdiction whose law grants you the protection of your local courts and of mandatory local consumer law, nothing in this section deprives you of that protection.
+        </p>
+        <p>
+          Please write to us before commencing proceedings. Most problems are faster to fix than to litigate.
+        </p>
+
+        <!-- 24 -->
+        <h2 id="s24">24. Changes to these Terms</h2>
+        <p>
+          We may amend these Terms from time to time. The current version is always published at this address, with its effective date shown at the top. Where a change materially affects your rights, we will take reasonable steps to bring it to your attention.
+        </p>
+        <p>
+          Changes apply from the effective date shown above and do not apply retrospectively. Continuing to use the App after a change takes effect constitutes acceptance of it. If you do not accept a change, stop using the App and cancel any subscription.
+        </p>
+
+        <!-- 25 -->
+        <h2 id="s25">25. Contact</h2>
+        <dl class="defs contact">
+          <dt>Email</dt>
+          <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          <dt>Location</dt>
+          <dd>{BUSINESS_LOCATION}</dd>
+          {POSTAL_ADDRESS && (
+            <>
+              <dt>Post</dt>
+              <dd>{POSTAL_ADDRESS}</dd>
+            </>
+          )}
+        </dl>
+
+        <p class="colophon">
+          End of Terms · Effective {EFFECTIVE} · {COMPANY}
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---- Masthead ---- */
+  .doc-head {
+    padding: 140px 0 44px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .doc-wrap { max-width: 780px; }
+  .doc-head h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+    margin: 0.9rem 0 0.5rem;
+  }
+  .doc-sub { color: #55665f; font-size: 1.05rem; margin-bottom: 2rem; }
+
+  .doc-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px 24px;
+    margin: 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .doc-meta dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .doc-meta dd { margin: 0; font-size: 0.98rem; color: var(--color-forest); font-weight: 500; }
+
+  /* ---- Body ---- */
+  .doc-body { padding: 56px 0 clamp(64px, 9vw, 110px); }
+
+  /* Contents */
+  .toc {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 26px 30px 22px;
+    margin-bottom: 3.5rem;
+    background: #fff;
+  }
+  .toc h2 {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    margin: 0 0 1rem;
+    font-weight: 700;
+  }
+  .toc ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 40px; }
+  .toc li { margin-bottom: 0.42rem; break-inside: avoid; }
+  .toc a { color: #3d4b47; font-size: 0.94rem; line-height: 1.45; }
+  .toc a:hover { color: var(--color-teal); text-decoration: underline; }
+
+  /* Sections */
+  .doc h2 {
+    font-size: clamp(1.18rem, 2.1vw, 1.42rem);
+    color: var(--color-forest);
+    margin: 3rem 0 0.9rem;
+    scroll-margin-top: 112px;
+  }
+  .doc h3 {
+    font-family: var(--font-sans);
+    font-size: 1.01rem;
+    font-weight: 700;
+    color: var(--color-forest);
+    margin: 1.9rem 0 0.7rem;
+  }
+  .doc p, .doc li {
+    color: #3a4844;
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+  .doc p { margin-bottom: 1rem; }
+  .doc ul { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+  .doc ul li { margin-bottom: 0.65rem; }
+  .doc ul li::marker { color: var(--color-sage); }
+  .doc strong { color: var(--color-forest); font-weight: 600; }
+  .doc a { color: var(--color-teal); text-decoration: underline; }
+  .doc a:hover { color: var(--color-forest); }
+  .doc a, .toc a { text-underline-offset: 0.16em; }
+
+  /* Summary callout */
+  .callout {
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-sage);
+    border-radius: var(--radius-sm);
+    background: #fbfaf6;
+    padding: 24px 28px 20px;
+    margin-bottom: 1.4rem;
+  }
+  .callout-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7d8d87;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+  .callout ul { margin-bottom: 1rem; }
+  .callout-note {
+    font-size: 0.9rem;
+    color: #6a7b76;
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Definition lists */
+  .defs { margin: 0 0 1.4rem; }
+  .defs dt {
+    font-weight: 700;
+    color: var(--color-forest);
+    margin-top: 1.05rem;
+    font-size: 1rem;
+  }
+  .defs dt:first-child { margin-top: 0; }
+  .defs dd {
+    margin: 0.3rem 0 0;
+    color: #3a4844;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .contact dd { font-weight: 500; }
+
+  /* Emphasised notice */
+  .notice {
+    border-left: 3px solid var(--color-gold);
+    background: #fdfbf3;
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.99rem;
+    margin-bottom: 1.2rem;
+  }
+  .notice p:last-child { margin-bottom: 0; }
+
+  .colophon {
+    margin-top: 3.4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.86rem;
+    color: #7d8d87;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 700px) {
+    .doc-head { padding: 116px 0 36px; }
+    .toc ol { columns: 1; }
+    .toc { padding: 22px 22px 18px; }
+  }
+
+  @media print {
+    :global(#site-header), :global(footer) { display: none; }
+    .doc-head { padding-top: 0; }
+    .doc-body { padding-top: 24px; }
+    .toc { break-after: page; }
+    .doc h2 { break-after: avoid; }
+    .doc p, .doc li { font-size: 10.5pt; line-height: 1.55; }
+    .doc a { color: inherit; text-decoration: none; }
+  }
+</style>
