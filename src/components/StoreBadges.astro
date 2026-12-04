@@ -1,6 +1,6 @@
 ---
-// Matdo Check's download badges, side by side: Apple's and Google's official
-// badge artwork, unchanged, from public/badges/.
+// Matdo Check's download badges, stacked (App Store above Google Play):
+// Apple's and Google's official badge artwork, unchanged, from public/badges/.
 //
 //  - download-on-the-app-store.svg: Apple's black US-English badge, used under
 //    the App Store Marketing Artwork License Agreement (accepted by the owner,
@@ -36,7 +36,7 @@ const { class: cls = "" } = Astro.props;
 <style>
   .store-badges {
     --badge-h: 48px;
-    display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
   }
   .store-badge { display: inline-block; line-height: 0; transition: transform 0.2s; }
   a.store-badge:hover { transform: translateY(-2px); }

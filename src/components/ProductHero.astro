@@ -37,7 +37,6 @@ const hasDownloads = Astro.slots.has("downloads");
   .product-sub { font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.9rem); color: var(--product-accent); font-weight: 500; line-height: 1.25; margin: 0.6rem 0 0; }
   .product-lede { font-size: 1.15rem; color: #3d4b47; max-width: 38rem; margin: 1.1rem 0 0; }
   .product-actions { padding-top: 113px; }
-  .product-actions :global(.store-badges) { flex-wrap: nowrap; }
   .product-actions :global(.asb) { width: 220px; min-width: 0; padding: 11px 20px; gap: 12px; }
   .product-actions :global(.asb-logo) { width: 24px; height: 27px; }
   .product-hero :global(.video-frame) { margin: 2.6rem auto 0; max-width: 1000px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--color-line); background: var(--color-cream); }
@@ -51,7 +50,6 @@ const hasDownloads = Astro.slots.has("downloads");
     .product-copy { min-height: 360px; }
     .product-mark { height: 74px; margin-bottom: 0.9rem; }
     .product-actions { padding-top: 0; min-height: 130px; }
-    .product-actions :global(.store-badges) { flex-wrap: wrap; }
   }
   @media (max-width: 760px) {
     .product-hero { padding: 108px 0 40px; }
