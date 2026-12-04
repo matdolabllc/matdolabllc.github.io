@@ -119,7 +119,7 @@ const plans = [
     applicationCategory: "BusinessApplication",
     operatingSystem: "iOS, iPadOS, Android",
     url: "https://matdolab.com/check/",
-    downloadUrl: APP_STORE_URL,
+    downloadUrl: PLAY_STORE_LIVE ? [APP_STORE_URL, PLAY_STORE_URL] : APP_STORE_URL,
     publisher: { "@id": "https://matdolab.com/#organization" },
     offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: "2.99", highPrice: "39.99", offerCount: 3 },
   }]}

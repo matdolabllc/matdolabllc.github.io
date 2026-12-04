@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { APP_STORE_URL } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../consts";
 
 const nav = [
   { label: "Home", href: "/" },
@@ -35,7 +35,7 @@ nav.push({ label: "Contact", href: "/contact/" });
 
     <div class="nav-right">
       <!-- The header's buttons are the two things a visitor can do next. Contact is a nav link. -->
-      <a class="btn hb hb-check" href={APP_STORE_URL} rel="noopener" aria-label="Try Matdo Check free on the App Store"><span>Try Check<span class="hb-free"> free</span></span></a>
+      <a class="btn hb hb-check" id="try-check" href={APP_STORE_URL} data-play-href={PLAY_STORE_URL} rel="noopener" aria-label="Try Matdo Check free on the App Store"><span>Try Check<span class="hb-free"> free</span></span></a>
       <a class="btn hb hb-grade" href="/grade/try/">Join Grade</a>
       <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="24" height="24">
@@ -123,6 +123,13 @@ nav.push({ label: "Contact", href: "/contact/" });
 </style>
 
 <script>
+  // On an Android phone or tablet, "Try Check free" opens the Google Play listing instead of the App Store.
+  const tryCheck = document.getElementById("try-check");
+  if (tryCheck?.dataset.playHref && /Android/i.test(navigator.userAgent)) {
+    tryCheck.setAttribute("href", tryCheck.dataset.playHref);
+    tryCheck.setAttribute("aria-label", "Try Matdo Check free on Google Play");
+  }
+
   const header = document.getElementById("site-header");
   const toggle = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");

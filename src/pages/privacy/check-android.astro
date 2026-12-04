@@ -6,10 +6,12 @@ import Layout from "../../layouts/Layout.astro";
 // LEGAL DOCUMENT — treat edits with care.
 //
 // Matdo Check for Android. Written by hand from the app's code in the sibling
-// repo matdo-check-android (version 1.5.0, versionCode 14, the build on Google
-// Play). The Android app has no in-app policy screen yet; when it gets one, it
-// must say what this page says. Google Play compares the listing, this page,
-// the Data safety form and the binary.
+// repo matdo-check-android (version 1.5.0, versionCode 14). Since versionCode
+// 17 (live on Google Play 3 Dec 2026) the app shows this page's text in
+// Settings > Privacy & About, copied by matdo-check-android's
+// tools/legal_to_app.py: change this page, then rerun that script and ship a
+// new build. Google Play compares the listing, this page, the Data safety form
+// and the binary.
 //
 // The big difference from iOS (privacy/check.astro): Multiple Devices syncs
 // through Cloud Firestore in Matdo Lab's own Firebase project (matdo-check),

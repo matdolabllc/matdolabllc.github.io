@@ -8,9 +8,11 @@ import Layout from "../../layouts/Layout.astro";
 // Matdo Check for Android. Written by hand from terms/check.astro (the iOS
 // Terms, effective 29 Oct 2026) and from the app's code in the sibling repo
 // matdo-check-android (1.5.0, versionCode 16, the build submitted to Google
-// Play on 1 Dec 2026). The Android app has no in-app Terms screen yet; when
-// it gets one, it must say what this page says. This URL is the Terms link
-// under Play Console > App content > Trader status.
+// Play on 1 Dec 2026). Since versionCode 17 (live 3 Dec 2026) the app shows
+// this page's text in Settings > Privacy & About, copied by
+// matdo-check-android's tools/legal_to_app.py: change this page, then rerun
+// that script and ship a new build. This URL is the Terms link under Play
+// Console > App content > Trader status.
 //
 // Differences from iOS that this page depends on — keep them in step with
 // the app:

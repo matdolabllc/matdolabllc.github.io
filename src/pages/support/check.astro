@@ -1,6 +1,7 @@
 ---
 import LegalProductTabs from "../../components/LegalProductTabs.astro";
 import Layout from "../../layouts/Layout.astro";
+import { APP_STORE_URL, PLAY_STORE_URL } from "../../consts";
 
 // Support page — this is the URL given to App Store Connect as the app's
 // Support URL, so it must stay reachable at /support and must name a real
@@ -28,7 +29,7 @@ const faqs = [
     q: "Which devices does Matdo Check run on?",
     a: both(
       "iPad, and from version 1.3 iPhone too, with screens sized for a phone. It needs iOS 17 or later: the iPhone XS, XR, SE (2nd generation) and every iPhone since.",
-      "Android phones and tablets running Android 15 or later, from Google Play.",
+      `Android phones and tablets running Android 15 or later, from <a href="${PLAY_STORE_URL}" rel="noopener">Google Play</a>.`,
     ),
   },
   {
@@ -118,8 +119,8 @@ const faqs = [
       </dl>
 
       <p class="alt">
-        iPad and iPhone: <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a><br />
-        Android: <a href="/privacy/check-android/">Privacy Policy</a> · <a href="/terms/check-android/">Terms of Use</a>
+        iPad and iPhone: <a href={APP_STORE_URL} rel="noopener">App Store</a> · <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a><br />
+        Android: <a href={PLAY_STORE_URL} rel="noopener">Google Play</a> · <a href="/privacy/check-android/">Privacy Policy</a> · <a href="/terms/check-android/">Terms of Use</a>
       </p>
 
       <a class="back-link" href="/check/"><span aria-hidden="true">←</span> Back to Matdo Check</a>

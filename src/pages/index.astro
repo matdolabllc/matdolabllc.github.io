@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import MatdoMark from "../components/MatdoMark.astro";
 import HomeDemo from "../components/HomeDemo.astro";
-import { PLAY_STORE_LIVE } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
 
 ---
 <Layout
@@ -35,7 +35,7 @@ import { PLAY_STORE_LIVE } from "../consts";
           <a href="/grade/#how-grade-works">See how it works <span aria-hidden="true">→</span></a>
         </article>
         <article class="co-card co-check">
-          <span class="co-label">Matdo Check · attendance · {PLAY_STORE_LIVE ? "on the App Store and Google Play" : "on the App Store"}</span>
+          <span class="co-label">Matdo Check · attendance · on the <a href={APP_STORE_URL} rel="noopener">App Store</a>{PLAY_STORE_LIVE && <> and <a href={PLAY_STORE_URL} rel="noopener">Google Play</a></>}</span>
           <h3>Front-desk check-in for tutoring centers.</h3>
           <p>Students check in and out on a tablet at the counter; staff see attendance on any paired phone or tablet. Works offline, keeps every device in step, and exports monthly attendance spreadsheets.</p>
           <p class="co-meta">iPad, iPhone &amp; Android · 7-day free trial, then from $2.99/month</p>
@@ -154,6 +154,7 @@ import { PLAY_STORE_LIVE } from "../consts";
   .co-card { --accent: var(--color-teal); display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 3vw, 32px); border-radius: 16px; background: #fff; border: 1px solid var(--color-line); border-top: 4px solid var(--accent); box-shadow: var(--shadow-sm); }
   .co-grade { --accent: #806123; }
   .co-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .co-label a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .co-card h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   .co-card p { color: #4a5854; font-size: 0.98rem; line-height: 1.6; }
   .co-card .co-meta { font-size: 0.88rem; color: #55665f; }
