@@ -6,7 +6,7 @@
 // public/demo/tutorials/check-in.vtt and check-out.vtt). Names are the app's demo roster.
 // Grade: real Matdo Grade results, already graded. Pages, mark positions, answers
 // and explanations all come from src/data/gradedSamples.ts (copied from the app).
-import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
+import StoreBadges from "./StoreBadges.astro";
 import { samples } from "../data/gradedSamples";
 import { markPaths, placeEssayNotes, placeMarks } from "../lib/gradeMarks";
 
@@ -144,10 +144,7 @@ const roster = [
     </div>
 
     <div class="hd-cta">
-      <a class="btn btn-primary" href={APP_STORE_URL} rel="noopener">Try free on the App Store</a>
-      {PLAY_STORE_LIVE
-        ? <a class="btn btn-primary" href={PLAY_STORE_URL} rel="noopener">Try free on Google Play</a>
-        : <p class="hd-soon">Google Play: coming soon</p>}
+      <StoreBadges class="hd-badges" />
       <p class="hd-proof"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> on the App Store · 5 ratings · 7-day free trial, then from $2.99/month</p>
       <p class="hd-proof">One plan covers every device on your Apple Account or Google account · No ads, no analytics</p>
     </div>
@@ -483,7 +480,7 @@ const roster = [
   .btn-dark { background: #1a2422; box-shadow: 0 8px 20px rgb(26 36 34 / 0.22); }
   .btn-dark:hover { background: var(--color-forest); }
   .hd-proof { font-size: 0.92rem; line-height: 1.45; color: #34433e; }
-  .hd-soon { width: 100%; padding: 8px 12px; border: 1px dashed #8a978f; border-radius: 12px; text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--color-forest); }
+  .hd-cta :global(.hd-badges) { margin-bottom: 8px; }
   .stars { color: #e0a526; letter-spacing: 1px; }
 
   @media (max-width: 1080px) {
