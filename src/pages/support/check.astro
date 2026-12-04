@@ -1,7 +1,8 @@
 ---
 import LegalProductTabs from "../../components/LegalProductTabs.astro";
 import Layout from "../../layouts/Layout.astro";
-import { APP_STORE_URL, PLAY_STORE_URL } from "../../consts";
+import StoreBadges from "../../components/StoreBadges.astro";
+import { PLAY_STORE_URL } from "../../consts";
 
 // Support page — this is the URL given to App Store Connect as the app's
 // Support URL, so it must stay reachable at /support and must name a real
@@ -118,9 +119,12 @@ const faqs = [
         ))}
       </dl>
 
+      <h2 class="get-h">Get Matdo Check</h2>
+      <StoreBadges />
+
       <p class="alt">
-        iPad and iPhone: <a href={APP_STORE_URL} rel="noopener">App Store</a> · <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a><br />
-        Android: <a href={PLAY_STORE_URL} rel="noopener">Google Play</a> · <a href="/privacy/check-android/">Privacy Policy</a> · <a href="/terms/check-android/">Terms of Use</a>
+        iPad and iPhone: <a href="/privacy/check/">Privacy Policy</a> · <a href="/terms/check/">Terms of Use</a><br />
+        Android: <a href="/privacy/check-android/">Privacy Policy</a> · <a href="/terms/check-android/">Terms of Use</a>
       </p>
 
       <a class="back-link" href="/check/"><span aria-hidden="true">←</span> Back to Matdo Check</a>
@@ -147,6 +151,7 @@ const faqs = [
   .back-link:hover { border-color: var(--color-teal); color: var(--color-teal); }
 
   .faq-h { font-size: clamp(1.5rem, 3vw, 2rem); margin: 3.5rem 0 1.5rem; }
+  .get-h { font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin: 3rem 0 1rem; }
   .faq { margin: 0; }
   .faq-item { border-top: 1px solid var(--color-line); padding: 1.3rem 0; }
   .faq-item:last-child { border-bottom: 1px solid var(--color-line); }
