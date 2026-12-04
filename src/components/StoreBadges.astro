@@ -17,10 +17,11 @@
 // Until PLAY_STORE_LIVE is true (consts.ts) the Play slot is a "coming soon"
 // note instead of a badge.
 import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
-interface Props { class?: string; dark?: boolean; vertical?: boolean; }
-const { class: cls = "" } = Astro.props;
+// size: the visible height of each badge, in px (Google asks for at least 28).
+interface Props { class?: string; size?: number; dark?: boolean; vertical?: boolean; }
+const { class: cls = "", size = 48 } = Astro.props;
 ---
-<div class={`store-badges ${cls}`}>
+<div class={`store-badges ${cls}`} style={`--badge-h: ${size}px`}>
   <a class="store-badge app-store" href={APP_STORE_URL} rel="noopener">
     <img src="/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download Matdo Check on the App Store" />
   </a>
@@ -35,7 +36,6 @@ const { class: cls = "" } = Astro.props;
 
 <style>
   .store-badges {
-    --badge-h: 48px;
     display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
   }
   .store-badge { display: inline-block; line-height: 0; transition: transform 0.2s; }
