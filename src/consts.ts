@@ -7,7 +7,7 @@ export const APP_STORE_URL = "https://apps.apple.com/us/app/matdo-check/id680562
 // so the badge and links stay "coming soon" until PLAY_STORE_LIVE is true.
 // Flip it in the same push as the Play publish.
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.matdolab.check.android";
-export const PLAY_STORE_LIVE = false;
+export const PLAY_STORE_LIVE = true;
 
 export const GRADE_APP_STORE_URL = "https://apps.apple.com/app/id6816818411";
 
