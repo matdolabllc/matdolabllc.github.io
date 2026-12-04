@@ -1,61 +1,55 @@
 ---
-// Matdo Check's download badges: the App Store listing, and Google Play once
-// PLAY_STORE_LIVE is true (see consts.ts); until then a "coming soon" tile.
-// The live Play tile draws the four-colour Play mark in the site's own badge
-// style (not Google's official badge artwork); the coming-soon tile keeps an
-// outline.
+// Matdo Check's download badges, side by side: Apple's and Google's official
+// badge artwork, unchanged, from public/badges/.
+//
+//  - download-on-the-app-store.svg: Apple's black US-English badge, used under
+//    the App Store Marketing Artwork License Agreement (accepted by the owner,
+//    3 Dec 2026). Don't recolour, crop or restyle it.
+//  - get-it-on-google-play.png: Google's English "Get it on Google Play"
+//    badge (646 × 250, with 41 px of transparent clear space on every side,
+//    so the visible badge is 564 × 168). Google asks that it be the same
+//    height as, or larger than, other store badges, with clear space of a
+//    quarter of its height.
+//
+// Both badges are BADGE_H tall as seen; the Play image is drawn taller and
+// pulled in by its clear space so the two line up.
+//
+// Until PLAY_STORE_LIVE is true (consts.ts) the Play slot is a "coming soon"
+// note instead of a badge.
 import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
 interface Props { class?: string; dark?: boolean; vertical?: boolean; }
-const { class: cls = "", dark = false, vertical = false } = Astro.props;
+const { class: cls = "" } = Astro.props;
 ---
-<div class={`store-badges ${dark ? "on-dark" : ""} ${vertical ? "vertical" : ""} ${cls}`}>
-  <a class="store-badge" href={APP_STORE_URL} rel="noopener" aria-label="Download Matdo Check on the App Store">
-    <svg class="sb-logo" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-    </svg>
-    <span class="sb-text"><small>Download on the</small><strong>App Store</strong></span>
+<div class={`store-badges ${cls}`}>
+  <a class="store-badge app-store" href={APP_STORE_URL} rel="noopener">
+    <img src="/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download Matdo Check on the App Store" />
   </a>
   {PLAY_STORE_LIVE ? (
-    <a class="store-badge" href={PLAY_STORE_URL} rel="noopener" aria-label="Get Matdo Check on Google Play">
-      <svg class="sb-logo play" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M3 1v22l9.12-11Z"/>
-        <path fill="#34A853" d="M3 1l9.12 11 4.94-2.86Z"/>
-        <path fill="#FBBC04" d="M17.06 9.14 22 12l-4.94 2.86L12.12 12Z"/>
-        <path fill="#EA4335" d="M3 23l9.12-11 4.94 2.86Z"/>
-      </svg>
-      <span class="sb-text"><small>Get it on</small><strong>Google Play</strong></span>
+    <a class="store-badge google-play" href={PLAY_STORE_URL} rel="noopener">
+      <img src="/badges/get-it-on-google-play.png" width="646" height="250" alt="Get Matdo Check on Google Play" />
     </a>
   ) : (
-    <span class="store-badge soon" aria-label="Matdo Check on Google Play, coming soon">
-      <svg class="sb-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5Z"/>
-      </svg>
-      <span class="sb-text"><small>Coming soon to</small><strong>Google Play</strong></span>
-    </span>
+    <span class="store-badge soon">Coming soon to Google Play</span>
   )}
 </div>
 
 <style>
-  /* Badges stack: App Store first, Google Play just below. */
-  .store-badges { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .store-badge.soon { background: transparent; color: var(--color-forest); border: 1px dashed #8a978f; cursor: default; }
-  .store-badge.soon .sb-logo, .sb-logo.play { width: 22px; height: 24px; }
-  .on-dark .store-badge.soon { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-  .store-badges.vertical { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; }
-  .store-badge {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: #1a2422; color: #fff;
-    border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
-    padding: 11px 20px; min-width: 190px;
-    position: relative;
+  .store-badges {
+    --badge-h: 48px;
+    display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px;
   }
-  /* The live App Store badge is a link — give it a little lift on hover. */
-  a.store-badge { transition: transform 0.2s, box-shadow 0.2s; }
-  a.store-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-  .sb-logo { width: 24px; height: 27px; flex: none; }
-  .sb-text { display: flex; flex-direction: column; line-height: 1.12; text-align: left; }
-  .sb-text small { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.02em; opacity: 0.9; }
-  .sb-text strong { font-family: var(--font-display); font-size: 1.16rem; font-weight: 600; }
-  .on-dark .store-badge { background: #fff; color: var(--color-ink); border-color: rgba(0,0,0,.08); }
-  .on-dark .sb-logo { color: var(--color-ink); }
+  .store-badge { display: inline-block; line-height: 0; transition: transform 0.2s; }
+  a.store-badge:hover { transform: translateY(-2px); }
+  .app-store img { display: block; height: var(--badge-h); width: auto; }
+  /* The Play image is 250 tall with 41 px of clear space top and bottom; draw it
+     so the visible 168 px match --badge-h, then pull its clear space back in. */
+  .google-play img {
+    display: block; width: auto;
+    height: calc(var(--badge-h) * 250 / 168);
+    margin: calc(var(--badge-h) * -41 / 168);
+  }
+  .store-badge.soon {
+    line-height: 1.2; font-size: 0.9rem; color: var(--color-forest);
+    border: 1px dashed #8a978f; border-radius: 8px; padding: 12px 16px;
+  }
 </style>
