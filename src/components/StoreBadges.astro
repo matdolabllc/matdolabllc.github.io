@@ -1,8 +1,9 @@
 ---
 // Matdo Check's download badges: the App Store listing, and Google Play once
 // PLAY_STORE_LIVE is true (see consts.ts); until then a "coming soon" tile.
-// Both Play tiles use a generic play shape in the site's own badge style, not
-// Google's official badge artwork.
+// The live Play tile draws the four-colour Play mark in the site's own badge
+// style (not Google's official badge artwork); the coming-soon tile keeps an
+// outline.
 import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
 interface Props { class?: string; dark?: boolean; vertical?: boolean; }
 const { class: cls = "", dark = false, vertical = false } = Astro.props;
@@ -16,8 +17,11 @@ const { class: cls = "", dark = false, vertical = false } = Astro.props;
   </a>
   {PLAY_STORE_LIVE ? (
     <a class="store-badge" href={PLAY_STORE_URL} rel="noopener" aria-label="Get Matdo Check on Google Play">
-      <svg class="sb-logo play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5Z"/>
+      <svg class="sb-logo play" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M3 1v22l9.12-11Z"/>
+        <path fill="#34A853" d="M3 1l9.12 11 4.94-2.86Z"/>
+        <path fill="#FBBC04" d="M17.06 9.14 22 12l-4.94 2.86L12.12 12Z"/>
+        <path fill="#EA4335" d="M3 23l9.12-11 4.94 2.86Z"/>
       </svg>
       <span class="sb-text"><small>Get it on</small><strong>Google Play</strong></span>
     </a>
