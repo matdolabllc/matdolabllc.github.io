@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import StoreBadges from "./StoreBadges.astro";
+import GradeStoreBadge from "./GradeStoreBadge.astro";
 import { SOCIAL_LINKS } from "../consts";
 const year = 2026;
 
@@ -22,7 +23,7 @@ const products = [
   ] },
   { name: "Matdo Grade", links: [
     { label: "Overview", href: "/grade/" },
-    { label: "Early access", href: "/grade/try/" },
+    { label: "Android early access", href: "/grade/try/" },
     { label: "Support", href: "/support/grade/" },
     { label: "Privacy", href: "/privacy/grade/" },
     { label: "Terms", href: "/terms/grade/" },
@@ -48,6 +49,7 @@ const products = [
           <h5>{pr.name}</h5>
           {pr.links.map((l) => <a href={l.href} aria-label={`${pr.name}: ${l.label}`}>{l.label}</a>)}
           {pr.name === "Matdo Check" && <StoreBadges size={36} class="foot-badges" />}
+          {pr.name === "Matdo Grade" && <GradeStoreBadge size={36} class="foot-badges" />}
         </div>
       ))}
       <div class="foot-col">

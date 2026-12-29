@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import MatdoMark from "../components/MatdoMark.astro";
 import StoreBadges from "../components/StoreBadges.astro";
-import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL, PLAY_STORE_LIVE, GRADE_APP_STORE_URL } from "../consts";
 
 import { TEAM } from "../data/team";
 
@@ -47,9 +47,9 @@ const founder = TEAM[0];
         <div><dt>Company</dt><dd>Matdo Lab LLC</dd></div>
         <div><dt>Location</dt><dd>West Lafayette, Indiana, USA</dd></div>
         <div><dt>Industry</dt><dd>Education technology: AI grading and school-administration software</dd></div>
-        <div><dt>Products</dt><dd><a href="/grade/">Matdo Grade</a>: AI homework grading for iPhone, iPad and Android, in early access.<br /><a href="/check/">Matdo Check</a>: check-in and attendance for tutoring centers, for iPhone, iPad and Android, {PLAY_STORE_LIVE ? <>live on the <a href={APP_STORE_URL}>App Store</a> and <a href={PLAY_STORE_URL}>Google Play</a></> : <><a href={APP_STORE_URL}>live on the App Store</a> and coming soon to Google Play</>}.</dd></div>
+        <div><dt>Products</dt><dd><a href="/grade/">Matdo Grade</a>: AI homework grading for iPhone and iPad, live on the <a href={GRADE_APP_STORE_URL}>App Store</a>, with Android in early access.<br /><a href="/check/">Matdo Check</a>: check-in and attendance for tutoring centers, for iPhone, iPad and Android, {PLAY_STORE_LIVE ? <>live on the <a href={APP_STORE_URL}>App Store</a> and <a href={PLAY_STORE_URL}>Google Play</a></> : <><a href={APP_STORE_URL}>live on the App Store</a> and coming soon to Google Play</>}.</dd></div>
         <div><dt>Technology</dt><dd>Matdo Grade's grading service runs on Google Cloud and checks each page with Google's Gemini AI. <a href="/grade/#how-grade-works">How it works</a>. Matdo Check runs on the device. On iPhone and iPad it syncs through the customer's own iCloud; on Android, through Google Cloud.</dd></div>
-        <div><dt>Business model</dt><dd>Subscriptions. Matdo Check: 7-day free trial, then from $2.99 a month. Matdo Grade at launch: free start, monthly plans from $4.99 to $39.99, and top-ups.</dd></div>
+        <div><dt>Business model</dt><dd>Subscriptions. Matdo Check: 7-day free trial, then from $2.99 a month. Matdo Grade: free start, monthly plans from $4.99 to $39.99, and top-ups.</dd></div>
         <div><dt>Contact</dt><dd><a href="mailto:matdo@matdolab.com">matdo@matdolab.com</a> · <a href="/contact/">Contact form</a></dd></div>
       </dl>
       <a class="founder reveal" href="/team/">

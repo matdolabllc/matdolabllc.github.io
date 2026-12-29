@@ -7,6 +7,7 @@
 // Grade: real Matdo Grade results, already graded. Pages, mark positions, answers
 // and explanations all come from src/data/gradedSamples.ts (copied from the app).
 import StoreBadges from "./StoreBadges.astro";
+import GradeStoreBadge from "./GradeStoreBadge.astro";
 import { samples } from "../data/gradedSamples";
 import { markPaths, placeEssayNotes, placeMarks } from "../lib/gradeMarks";
 
@@ -155,7 +156,7 @@ const roster = [
     <header class="hd-head">
       <img src="/logos/matdo-grade-mark.png" width="552" height="782" alt="" />
       <div>
-        <h2 id="hd-grade-title">Matdo Grade <span class="badge">Early access</span></h2>
+        <h2 id="hd-grade-title">Matdo Grade <span class="badge">New</span></h2>
         <p>For parents, tutors and teachers. Math, science, reading and essays. You review every mark.</p>
       </div>
       <a class="hd-more" href="/grade/" aria-label="Learn more about Matdo Grade">Learn more →</a>
@@ -299,8 +300,8 @@ const roster = [
     </div>
 
     <div class="hd-cta">
-      <a class="btn btn-primary btn-dark" href="/grade/try/">Join early access</a>
-      <p class="hd-proof">Early access: about 100 pages free, on iPhone, iPad and Android. Sign up and we'll reply within 48 hours.</p>
+      <GradeStoreBadge class="hd-badges" />
+      <p class="hd-proof">200 free units to start, about 20 pages, then plans from $4.99/month · On Android? <a href="/grade/try/">Join early access</a></p>
       <p class="hd-proof">Pages are sent for grading only. Matdo keeps no copy unless you send a problem report, and homework is never used to train AI.</p>
     </div>
   </section>
@@ -477,9 +478,8 @@ const roster = [
   /* Calls to action */
   .hd-cta { display: grid; gap: 6px; justify-items: start; }
   .hd-cta .btn { width: 100%; justify-content: center; }
-  .btn-dark { background: #1a2422; box-shadow: 0 8px 20px rgb(26 36 34 / 0.22); }
-  .btn-dark:hover { background: var(--color-forest); }
   .hd-proof { font-size: 0.92rem; line-height: 1.45; color: #34433e; }
+  .hd-proof a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .hd-cta :global(.hd-badges) { margin-bottom: 8px; }
   .stars { color: #e0a526; letter-spacing: 1px; }
 

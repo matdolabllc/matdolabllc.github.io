@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import MatdoMark from "../components/MatdoMark.astro";
 import HomeDemo from "../components/HomeDemo.astro";
 import StoreBadges from "../components/StoreBadges.astro";
+import GradeStoreBadge from "../components/GradeStoreBadge.astro";
 import { PLAY_STORE_LIVE } from "../consts";
 
 ---
@@ -29,10 +30,11 @@ import { PLAY_STORE_LIVE } from "../consts";
       </div>
       <div class="co-grid">
         <article class="co-card co-grade">
-          <span class="co-label">Matdo Grade · AI grading · early access</span>
+          <span class="co-label">Matdo Grade · AI grading · on the App Store</span>
           <h3>AI that grades handwritten homework.</h3>
           <p>Photograph a finished page. Google’s Gemini AI reads the handwriting, marks each answer without an answer key, shows a worked solution, and points to the step where the working went wrong. Essays get rubric feedback.</p>
-          <p class="co-meta">iPhone, iPad &amp; Android · Monthly plans from $4.99 at launch</p>
+          <p class="co-meta">iPhone &amp; iPad · Free to start, then from $4.99/month · Android in early access</p>
+          <GradeStoreBadge size={40} />
           <a href="/grade/#how-grade-works">See how it works <span aria-hidden="true">→</span></a>
         </article>
         <article class="co-card co-check">
@@ -69,7 +71,7 @@ import { PLAY_STORE_LIVE } from "../consts";
           <figcaption>
             <span class="dev-app">Matdo Grade</span>
             <h3>Feedback you can read together.</h3>
-            <p>Snap the page with your phone, then go through the feedback together on a tablet at the homework table. On iPhone, iPad and Android; graded results are saved in the app on your device.</p>
+            <p>Snap the page with your phone, then go through the feedback together on a tablet at the homework table. On iPhone and iPad, with Android in early access; graded results are saved in the app on your device.</p>
           </figcaption>
         </figure>
       </div>
@@ -125,10 +127,10 @@ import { PLAY_STORE_LIVE } from "../consts";
     <div class="wrap">
       <div class="cta reveal">
         <h2>Get started with Matdo.</h2>
-        <p class="cta-sub">Matdo Check is on the App Store{PLAY_STORE_LIVE ? " and Google Play" : ", and coming soon to Google Play,"} with a 7-day free trial. Matdo Grade is in early access: join to try it before launch.</p>
+        <p class="cta-sub">Matdo Check is on the App Store{PLAY_STORE_LIVE ? " and Google Play" : ", and coming soon to Google Play,"} with a 7-day free trial. Matdo Grade is on the App Store, free to start, with Android in early access.</p>
         <div class="cta-actions">
           <a class="btn btn-cta cta-check" href="/check/">Try Matdo Check free →</a>
-          <a class="btn btn-cta cta-grade" href="/grade/try/">Join Grade early access →</a>
+          <a class="btn btn-cta cta-grade" href="/grade/">Try Matdo Grade free →</a>
         </div>
         <p class="cta-maker"><a href="/about/#story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Made by a parent in West Lafayette, Indiana. Read our story →</a></p>
       </div>

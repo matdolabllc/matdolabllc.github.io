@@ -20,7 +20,7 @@ Every push to `main` is built and published to GitHub Pages by
 ├── src/                    Site source
 │   ├── pages/              One file per URL
 │   │   ├── index, about, contact, check, grade
-│   │   ├── grade/try       Invite-only Grade trial (noindex)
+│   │   ├── grade/try       Android early-access sign-up (noindex)
 │   │   ├── privacy/        privacy/check, privacy/grade
 │   │   ├── terms/          terms/check, terms/grade
 │   │   └── support/        support/check, support/grade

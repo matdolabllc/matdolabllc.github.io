@@ -1,0 +1,17 @@
+---
+// Matdo Grade's download badge: Apple's official artwork, unchanged (see the
+// licence note in StoreBadges.astro). Android is still in testing, so it has no
+// Google Play badge, only a link to the early-access sign-up.
+import { GRADE_APP_STORE_URL } from "../consts";
+interface Props { class?: string; size?: number; }
+const { class: cls = "", size = 48 } = Astro.props;
+---
+<a class={`grade-badge ${cls}`} href={GRADE_APP_STORE_URL} rel="noopener">
+  <img src="/badges/download-on-the-app-store.svg" width="120" height="40" style={`height: ${size}px`} alt="Download Matdo Grade on the App Store" />
+</a>
+
+<style>
+  .grade-badge { display: inline-block; line-height: 0; transition: transform 0.2s; }
+  .grade-badge:hover { transform: translateY(-2px); }
+  .grade-badge img { display: block; width: auto; }
+</style>

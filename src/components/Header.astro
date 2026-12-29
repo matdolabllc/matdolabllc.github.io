@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { APP_STORE_URL, PLAY_STORE_URL } from "../consts";
+import { APP_STORE_URL, PLAY_STORE_URL, GRADE_APP_STORE_URL } from "../consts";
 
 const nav = [
   { label: "Home", href: "/" },
@@ -36,7 +36,7 @@ nav.push({ label: "Contact", href: "/contact/" });
     <div class="nav-right">
       <!-- The header's buttons are the two things a visitor can do next. Contact is a nav link. -->
       <a class="btn hb hb-check" id="try-check" href={APP_STORE_URL} data-play-href={PLAY_STORE_URL} rel="noopener" aria-label="Try Matdo Check free on the App Store"><span>Try Check<span class="hb-free"> free</span></span></a>
-      <a class="btn hb hb-grade" href="/grade/try/">Join Grade</a>
+      <a class="btn hb hb-grade" id="get-grade" href={GRADE_APP_STORE_URL} rel="noopener" aria-label="Get Matdo Grade on the App Store">Get Grade</a>
       <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="24" height="24">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
@@ -128,6 +128,13 @@ nav.push({ label: "Contact", href: "/contact/" });
   if (tryCheck?.dataset.playHref && /Android/i.test(navigator.userAgent)) {
     tryCheck.setAttribute("href", tryCheck.dataset.playHref);
     tryCheck.setAttribute("aria-label", "Try Matdo Check free on Google Play");
+  }
+
+  // Grade is still in testing on Android, so there "Get Grade" opens the early-access sign-up.
+  const getGrade = document.getElementById("get-grade");
+  if (getGrade && /Android/i.test(navigator.userAgent)) {
+    getGrade.setAttribute("href", "/grade/try/");
+    getGrade.setAttribute("aria-label", "Join Matdo Grade early access on Android");
   }
 
   const header = document.getElementById("site-header");
