@@ -8,6 +8,7 @@ export default defineConfig({
   // Your final URL. Used for the sitemap / canonical links.
   site: 'https://matdolab.com',
   redirects: {
+    '/team': '/about/',
     '/support': '/support/check/',
     '/grade/support': '/support/grade/',
     '/privacy': '/privacy/check/',
