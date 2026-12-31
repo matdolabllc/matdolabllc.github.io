@@ -14,7 +14,7 @@
           <h3>Photograph the homework</h3>
           <p>Snap the finished page with the Matdo Grade app.</p>
           <ul class="flow-devices" aria-label="Works on">
-            <li>iPhone</li><li>iPad</li><li>Android</li>
+            <li>iPhone</li><li>iPad</li><li>Android (early access)</li>
           </ul>
         </div>
       </li>
@@ -42,15 +42,7 @@
         </div>
       </li>
     </ol>
-    <p class="flow-privacy reveal">Pages are sent only to be graded. We keep no copy, and homework is never used to train AI. <a href="/privacy/grade/">Privacy details</a></p>
-    <details class="grade-review-note reveal">
-      <summary>Tips for reviewing feedback</summary>
-      <ul>
-        <li>Review the feedback before relying on it.</li>
-        <li>If a result seems wrong, compare the student’s answer shown in the details with the original page.</li>
-        <li>Capture a clearer photo or include missing instructions when needed.</li>
-      </ul>
-    </details>
+    <p class="flow-privacy reveal">Pages are sent only to be graded. We keep no copy unless you send a problem report, and homework is never used to train AI. <a href="/privacy/grade/">Privacy details</a></p>
   </div>
 </section>
 
@@ -76,11 +68,6 @@
   .flow-arrow svg { width: 52px; height: 24px; flex: none; }
   .flow-privacy { max-width: 44rem; margin: 36px auto 0; text-align: center; font-size: 0.92rem; color: #55665f; }
   .flow-privacy a { color: #806123; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .grade-review-note { max-width: 52rem; margin: 24px auto 0; padding: 24px 28px; border-left: 3px solid var(--color-teal); background: #fff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-  .grade-review-note summary { font-size: 1.05rem; font-weight: 600; cursor: pointer; color: var(--color-forest); }
-  .grade-review-note summary:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 5px; }
-  .grade-review-note ul { margin: 1rem 0 0; padding-left: 1.3rem; color: #4a5854; }
-  .grade-review-note li + li { margin-top: 0.6rem; }
   @media (max-width: 860px) {
     .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; max-width: 26rem; margin-inline: auto; }
     .flow > * { grid-column: 1 !important; }
@@ -89,6 +76,5 @@
     .ai-badge { width: 96px; height: 96px; }
     .flow-arrow { grid-row: auto; padding: 18px 0; }
     .flow-arrow svg { transform: rotate(90deg); width: 44px; }
-    .grade-review-note { padding: 24px; }
   }
 </style>

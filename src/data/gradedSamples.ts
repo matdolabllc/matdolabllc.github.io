@@ -245,17 +245,17 @@ export const samples: Sample[] = [
           {
             kind: "paragraph", index: 1, isStrong: true, box: [0.048, 0.164, 0.929, 0.233],
             comment:
-              "Leo establishes the topic right away and describes what he packed to set the scene effectively. Combining the last couple of clauses into two shorter sentences would help the rhythm flow even better.",
+              "The student establishes the topic right away and describes what he packed to set the scene effectively. Combining the last couple of clauses into two shorter sentences would help the rhythm flow even better.",
           },
           {
             kind: "paragraph", index: 2, isStrong: true, box: [0.049, 0.395, 0.915, 0.437],
             comment:
-              "Leo builds strong momentum by listing fun sleepover activities and including lively details like Gabe being scared of the movie. Replacing repetitive sentence starters such as ‘and then’ would make the narrative flow more smoothly.",
+              "The student builds strong momentum by listing fun sleepover activities and including lively details like Gabe being scared of the movie. Replacing repetitive sentence starters such as ‘and then’ would make the narrative flow more smoothly.",
           },
           {
             kind: "paragraph", index: 3, isStrong: true, box: [0.048, 0.829, 0.916, 0.127],
             comment:
-              "Leo wraps up the experience neatly by mentioning the morning breakfast and sharing how much he enjoyed the night. Adding a detail about what kind of pancakes or conversation they had at breakfast would give the ending even more flavor.",
+              "The student wraps up the experience neatly by mentioning the morning breakfast and sharing how much he enjoyed the night. Adding a detail about what kind of pancakes or conversation they had at breakfast would give the ending even more flavor.",
           },
           { kind: "spelling", issue: "Misspelling and missing possessive apostrophe", from: "Freind Gabes", to: "friend Gabe’s", box: [0.046, 0.167, 0.932, 0.04] },
           { kind: "spelling", issue: "Misspellings", from: "exited becuase", to: "excited because", box: [0.062, 0.199, 0.902, 0.044] },
@@ -271,14 +271,14 @@ export const samples: Sample[] = [
     ],
     essay: {
       summary:
-        "Leo writes about going to his friend Gabe’s house for his very first sleepover. He describes playing video games, eating hot dogs and popcorn, watching a scary movie about a doll, and laughing until late at night. The story concludes the next morning with pancakes and Leo expressing that he wants to do it again.",
+        "The student writes about going to his friend Gabe’s house for his very first sleepover. He describes playing video games, eating hot dogs and popcorn, watching a scary movie about a doll, and laughing until late at night. The story concludes the next morning with pancakes and the student expressing that he wants to do it again.",
       rubric: [
-        { title: "Clerical", detail: "Leo provides his name and indents his paragraphs, but leaves the date blank and does not include a title.", result: "Partly met" },
-        { title: "Grammatical", detail: "Leo struggles with possessive apostrophes, capitalization at sentence starts, run-on sentences, and subject-verb agreement.", result: "Partly met" },
-        { title: "Composition", detail: "Leo tells a clear, chronological narrative with a defined beginning, middle, and end that fulfills the prompt well.", result: "Met" },
+        { title: "Clerical", detail: "The student provides his name and indents his paragraphs, but leaves the date blank and does not include a title.", result: "Partly met" },
+        { title: "Grammatical", detail: "The student struggles with possessive apostrophes, capitalization at sentence starts, run-on sentences, and subject-verb agreement.", result: "Partly met" },
+        { title: "Composition", detail: "The student tells a clear, chronological narrative with a defined beginning, middle, and end that fulfills the prompt well.", result: "Met" },
       ],
       comment:
-        "Leo wrote an engaging, complete personal narrative that captures the excitement of his first sleepover with plenty of relatable details. His sequencing is clear and easy to follow from the initial arrival to the morning pancakes. Working on sentence punctuation and possessive apostrophes will help polish his storytelling even further.",
+        "The student wrote an engaging, complete personal narrative that captures the excitement of his first sleepover with plenty of relatable details. His sequencing is clear and easy to follow from the initial arrival to the morning pancakes. Working on sentence punctuation and possessive apostrophes will help polish his storytelling even further.",
     },
   },
   {

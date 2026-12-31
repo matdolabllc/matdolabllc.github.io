@@ -4,7 +4,7 @@ import ProductHero from "../components/ProductHero.astro";
 import GradeStoreBadge from "../components/GradeStoreBadge.astro";
 import { GRADE_APP_STORE_URL } from "../consts";
 import GradeSubjects from "../components/GradeSubjects.astro";
-import GradedSamples from "../components/GradedSamples.astro";
+import HomeworkExamples from "../components/HomeworkExamples.astro";
 import GradeFeatures from "../components/GradeFeatures.astro";
 import GradeWorkflow from "../components/GradeWorkflow.astro";
 import GradeFAQ from "../components/GradeFAQ.astro";
@@ -83,7 +83,12 @@ const fmt = (n: number) => n.toLocaleString("en-US");
   </nav>
 
   <!-- Actual grading results come before subject and feature descriptions. -->
-  <GradedSamples />
+  <section id="samples" class="examples-sec" aria-labelledby="samples-title">
+    <div class="wrap">
+      <div class="sec-head center reveal"><h2 id="samples-title">Grading examples</h2></div>
+      <HomeworkExamples />
+    </div>
+  </section>
   <GradeWorkflow />
   <GradeSubjects />
 
@@ -179,6 +184,9 @@ const fmt = (n: number) => n.toLocaleString("en-US");
   @media (max-width: 760px) { .grade-benefits { display: grid; gap: 8px; } }
 
 
+
+  .examples-sec { scroll-margin-top: 100px; padding-block: clamp(32px, 4vw, 56px) clamp(56px, 8vw, 104px); }
+  .examples-sec .sec-head { margin-bottom: 1.4rem; }
 
   /* On-this-page links */
   .grade-jump { position: sticky; top: 84px; z-index: 50; background: rgb(250 248 241 / 0.94); backdrop-filter: blur(8px); border-block: 1px solid var(--color-line); }
