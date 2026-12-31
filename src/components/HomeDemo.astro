@@ -1,5 +1,6 @@
 ---
-// The home page's hands-on hero: Check and Grade side by side, both live on load.
+// The home page's two panels: Check on the left, Grade on the right. Each one is
+// the whole pitch for its app: intro, live demo, download, features, quotes.
 //
 // Check: the kiosk ("front desk") and the Records dashboard, sharing one roster.
 // The kiosk follows the app's own check-in/out flow (see the tutorial captions in
@@ -8,6 +9,7 @@
 // and explanations all come from src/data/gradedSamples.ts (copied from the app).
 import StoreBadges from "./StoreBadges.astro";
 import GradeStoreBadge from "./GradeStoreBadge.astro";
+import HomePanelInfo from "./HomePanelInfo.astro";
 import { samples } from "../data/gradedSamples";
 import { markPaths, placeEssayNotes, placeMarks } from "../lib/gradeMarks";
 
@@ -57,6 +59,33 @@ const icons = {
   bang: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.6" y="2.5" width="4.8" height="13" rx="2.4"/><circle cx="12" cy="20" r="2.5"/></svg>',
 };
 
+const checkInfo = {
+  name: "Matdo Check", href: "/check/", quoteBy: "Matdo Check customer",
+  features: [
+    { title: "Works offline", text: "No internet? Check-in still works." },
+    { title: "Phone and tablet", text: "Check in on a tablet. See attendance on your phone." },
+    { title: "Monthly spreadsheets", text: "Export attendance in a few taps." },
+    { title: "Private", text: "No ads. No analytics." },
+  ],
+  quotes: [
+    "Very simple to use and very intuitive; the least complicated solution I have found so far. And very affordable.",
+    "They listen to customers so well, and even update the app after hearing my needs.",
+  ],
+};
+const gradeInfo = {
+  name: "Matdo Grade", href: "/grade/", quoteBy: "Matdo Grade parent",
+  features: [
+    { title: "No answer key", text: "Just take a photo of the page." },
+    { title: "Reads handwriting", text: "Google’s Gemini AI reads math, science, essays and more." },
+    { title: "Explains mistakes", text: "See the right answer and where the work went wrong." },
+    { title: "Private", text: "Homework is never used to train AI." },
+  ],
+  quotes: [
+    "This grading app is SO GOOD. No answer keys needed; and can grade literally ANY subject.",
+    "Now I can help my children check homework so much faster and can spend the time on places they struggle.",
+  ],
+};
+
 const roster = [
   { last: "Bennett", first: "Clara", start: "in" },
   { last: "Harrison", first: "Anna", start: "done" },
@@ -65,19 +94,22 @@ const roster = [
   { last: "Smith", first: "Emily", start: "out" },
 ];
 ---
-<!-- On a phone the panels stack; parents get a shortcut past the Check kiosk. -->
-<a class="hd-jump" href="#hd-grade">Here for homework? Jump to Matdo Grade ↓</a>
+<!-- On a phone only one panel fits at a time, so both are one tap away. -->
+<nav class="hd-jump" aria-label="Choose an app">
+  <a href="#hd-check">Matdo Check</a>
+  <a href="#hd-grade">Matdo Grade</a>
+</nav>
 <div class="hd" data-hd>
   <!-- ================= Matdo Check ================= -->
-  <section class="hd-panel hd-check" aria-labelledby="hd-check-title">
+  <section class="hd-panel hd-check" id="hd-check" aria-labelledby="hd-check-title">
     <header class="hd-head">
       <img src="/logos/matdo-check-mark.png" width="552" height="782" alt="" />
       <div>
         <h2 id="hd-check-title">Matdo Check</h2>
-        <p>For tutoring center owners, managers and tutors. Works offline; pair iPads, iPhones and Android devices.</p>
+        <p>Attendance for tutoring centers</p>
       </div>
-      <a class="hd-more" href="/check/" aria-label="Learn more about Matdo Check">Learn more →</a>
     </header>
+    <p class="hd-intro">Students check in at the front desk. You see who is here.</p>
 
     <div class="hd-demo" data-desk>
       <div class="hd-bar">
@@ -146,9 +178,10 @@ const roster = [
 
     <div class="hd-cta">
       <StoreBadges class="hd-badges" />
-      <p class="hd-proof"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> on the App Store · 5 ratings · 7-day free trial, then from $2.99/month</p>
-      <p class="hd-proof">One plan covers every device on your Apple Account or Google account · No ads, no analytics</p>
+      <p class="hd-price"><b>Free for 7 days.</b> Then from $2.99 a month.</p>
+      <p class="hd-note"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on the App Store, from 5 ratings</p>
     </div>
+    <HomePanelInfo {...checkInfo} />
   </section>
 
   <!-- ================= Matdo Grade ================= -->
@@ -157,10 +190,10 @@ const roster = [
       <img src="/logos/matdo-grade-mark.png" width="552" height="782" alt="" />
       <div>
         <h2 id="hd-grade-title">Matdo Grade <span class="badge">New</span></h2>
-        <p>For parents, tutors and teachers. Math, science, reading and essays. You review every mark.</p>
+        <p>Homework grading for parents, tutors and teachers</p>
       </div>
-      <a class="hd-more" href="/grade/" aria-label="Learn more about Matdo Grade">Learn more →</a>
     </header>
+    <p class="hd-intro">Take a photo of finished homework. See what is right, what is wrong, and why.</p>
 
     <div class="hd-demo" data-grade>
       <div class="hd-bar">
@@ -301,26 +334,24 @@ const roster = [
 
     <div class="hd-cta">
       <GradeStoreBadge class="hd-badges" />
-      <p class="hd-proof">200 free units to start, about 20 pages, then plans from $4.99/month · On Android? <a href="/grade/try/">Join early access</a></p>
-      <p class="hd-proof">Pages are sent for grading only. Matdo keeps no copy unless you send a problem report, and homework is never used to train AI.</p>
+      <p class="hd-price"><b>About 20 pages free.</b> Then from $4.99 a month.</p>
+      <p class="hd-note">On Android? <a href="/grade/try/">Join early access</a></p>
     </div>
+    <HomePanelInfo {...gradeInfo} />
   </section>
 </div>
 
 <style>
-  .hd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; text-align: left; }
-  .hd-panel { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 20px; background: #fff; border: 1px solid var(--color-line); border-top: 4px solid var(--accent); box-shadow: var(--shadow-md); --accent: var(--color-teal); --tint: #edf3ee; }
-  .hd-grade { --accent: #b08a3e; --tint: #f6f0e0; }
+  .hd { display: grid; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; text-align: left; }
+  .hd-panel { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 20px; scroll-margin-top: 90px; padding: clamp(18px, 2.4vw, 28px); border-radius: 20px; background: #fff; border: 1px solid var(--color-line); border-top: 4px solid var(--accent); box-shadow: var(--shadow-md); --accent: var(--color-teal); --accent-ink: var(--color-teal); --tint: #edf3ee; }
+  .hd-grade { --accent: #b08a3e; --accent-ink: #806123; --tint: #f6f0e0; }
   .hd-head { display: flex; align-items: center; gap: 14px; }
   .hd-head img { height: 44px; width: auto; flex: none; }
   .hd-head h2 { font-size: 1.5rem; line-height: 1.15; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .hd-head p { margin-top: 2px; font-size: 0.95rem; color: #34433e; }
+  .hd-head p { margin-top: 2px; font-size: 1rem; font-weight: 600; color: var(--accent-ink); }
+  .hd-intro { font-size: 1.12rem; line-height: 1.5; color: #34433e; text-wrap: pretty; }
   .hd-head > div { flex: 1; min-width: 0; }
-  .hd-more { flex: none; align-self: flex-start; margin-top: 4px; font-size: 0.86rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
-  .hd-grade .hd-more { color: #806123; }
-  .hd-more:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hd-jump { display: none; }
-  #hd-grade { scroll-margin-top: 90px; }
   .badge { padding: 2px 9px; border-radius: 999px; background: #b08a3e; color: #fff; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 
   /* Demo frame */
@@ -477,28 +508,46 @@ const roster = [
 
   /* Calls to action */
   .hd-cta { display: grid; gap: 6px; justify-items: start; }
-  .hd-cta .btn { width: 100%; justify-content: center; }
-  .hd-proof { font-size: 0.92rem; line-height: 1.45; color: #34433e; }
-  .hd-proof a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .hd-cta :global(.hd-badges) { margin-bottom: 8px; }
+  .hd-cta :global(.hd-badges) { margin-bottom: 10px; }
+  .hd-cta :global(.store-badges) { flex-direction: row; flex-wrap: wrap; }
+  .hd-price { font-size: 1.05rem; color: #34433e; }
+  .hd-price b { color: var(--color-forest); }
+  .hd-note { font-size: 0.95rem; color: #4a5854; }
+  .hd-note a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .stars { color: #e0a526; letter-spacing: 1px; }
 
-  @media (max-width: 1080px) {
-    .hd { grid-template-columns: minmax(0, 1fr); }
-    .hd-jump { display: inline-block; margin-top: 20px; padding: 8px 16px; border-radius: 999px; background: #f6f0e0; border: 1px solid rgb(176 138 62 / 0.4); color: #806123; font-weight: 700; font-size: 0.92rem; }
+  /* Phones: the panels stay left and right. Swipe, or tap a name, to move between them. */
+  @media (max-width: 720px) {
+    .hd { grid-template-columns: repeat(2, calc(100% - 24px)); gap: 12px; margin: 8px -20px 0; padding: 12px 20px 32px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .hd::-webkit-scrollbar { display: none; }
+    .hd-panel { scroll-snap-align: start; box-shadow: var(--shadow-sm); }
+    .hd-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .hd-jump a { display: grid; place-items: center; min-height: 48px; border-radius: 12px; background: #edf3ee; color: var(--color-teal); font-weight: 700; }
+    .hd-jump a + a { background: #f6f0e0; color: #806123; }
+  }
+  /* Two narrow columns (a tablet held upright): give the demo's own controls room. */
+  @media (min-width: 721px) and (max-width: 1080px) {
+    .hd-check .hd-tag, .kt-ic { display: none; }
+    .hd-reset { margin-left: auto; }
+    .k-tools button { white-space: normal; line-height: 1.2; font-size: 0.78rem; }
+  }
+  @media (min-width: 721px) and (max-width: 860px) {
+    .hd { gap: 16px; }
+    .hd-tag { display: none; }
+    .k-tools { gap: 4px; }
+    .k-tools button { font-size: 0.72rem; padding: 6px 1px; }
+    .seg button { padding: 6px 9px; font-size: 0.8rem; }
   }
   @media (prefers-reduced-motion: reduce) { .fb-card { animation: none; } }
   @media (max-width: 520px) {
     .hd-head { flex-wrap: wrap; align-items: flex-start; }
     .hd-head > div { flex: 1 1 calc(100% - 60px); }
-    .hd-more { order: 3; flex-basis: calc(100% - 58px); margin: -4px 0 0 58px; }
     .k-tools button { white-space: normal; line-height: 1.2; font-size: 0.78rem; padding: 6px 3px; }
   }
   @media (max-width: 400px) {
     .kt-ic { display: none; }
     .k-tools { gap: 4px; }
     .k-tools button { font-size: 0.72rem; padding: 6px 1px; }
-    .hd { margin-top: 28px; gap: 20px; }
     .hd-panel { padding: 16px; }
     .hd-demo { padding: 8px; }
     .view { padding: 12px; min-height: 300px; }

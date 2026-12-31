@@ -1,0 +1,57 @@
+---
+// The lower half of each home page panel: key features, customer quotes, and a
+// link to the product page. The three blocks are siblings on purpose, so they
+// sit on the panel's subgrid rows and line up across Check and Grade.
+//
+// Quotes are private messages from customers, kept anonymous. Each one is made
+// of whole sentences, word for word. They are not App Store reviews, so they
+// carry no star rating.
+interface Props {
+  name: string;
+  href: string;
+  features: { title: string; text: string }[];
+  quotes: string[];
+  quoteBy: string;
+}
+const { name, href, features, quotes, quoteBy } = Astro.props;
+---
+<section class="pi">
+  <h3>Key features</h3>
+  <ul class="pi-features">
+    {features.map((f) => (
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        <div><b>{f.title}</b><p>{f.text}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<section class="pi">
+  <h3>What people say</h3>
+  <div class="pi-quotes">
+    {quotes.map((q) => (
+      <figure>
+        <blockquote>“{q}”</blockquote>
+        <figcaption>{quoteBy}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<a class="pi-more" href={href}>More about {name} <span aria-hidden="true">→</span></a>
+
+<style>
+  .pi { padding-top: 24px; border-top: 1px solid var(--color-line); }
+  .pi h3 { font-size: 1.3rem; margin-bottom: 16px; }
+  .pi-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .pi-features li { display: flex; gap: 10px; }
+  .pi-features svg { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--accent); }
+  .pi-features b { color: var(--color-forest); }
+  .pi-features p { font-size: 0.95rem; line-height: 1.5; color: #3d4b47; }
+  .pi-quotes { display: grid; gap: 18px; }
+  .pi-quotes figure { margin: 0; }
+  .pi-quotes blockquote { margin: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.45; color: var(--color-forest); }
+  .pi-quotes figcaption { margin-top: 4px; font-size: 0.88rem; color: #55665f; }
+  .pi-more { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 12px; background: var(--tint); color: var(--accent-ink); font-weight: 700; }
+  .pi-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 520px), (min-width: 721px) and (max-width: 1080px) { .pi-features { grid-template-columns: 1fr; gap: 14px; } }
+</style>
