@@ -350,8 +350,7 @@ const plans = [
   lbVideo?.addEventListener("loadeddata", playNow);
   lbVideo?.addEventListener("canplay", playNow);
 
-  // Any button with data-video opens its clip: the cards below, and the
-  // "Watch how" buttons on each step of At a Glance (CheckTour.astro).
+  // Any button with data-video opens its clip.
   document.addEventListener("click", (e) => {
     const btn = (e.target as Element | null)?.closest<HTMLButtonElement>("button[data-video]");
     if (btn) openTut(btn.dataset.video || "", btn.dataset.title || "");
