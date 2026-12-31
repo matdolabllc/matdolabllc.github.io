@@ -14,7 +14,7 @@ type Box = [number, number, number, number];
 type Mark = { n: string; right: boolean; x: number; y: number };
 type Note = Box[];
 type Example = {
-  id: string; title: string; subject: string; problem: string; right?: boolean;
+  id: string; title: string; subject: string; right?: boolean;
   page: { src: string; w: number; h: number };
   app?: { src: string; w: number; h: number; row?: number; alt: string };
   from?: { sample: string; q?: string };
@@ -35,7 +35,7 @@ const extra = (id: string, k: number, label?: string, x?: number) => {
 const dir = "/demo/grade/results/";
 const examples: Example[] = [
   {
-    id: "math", title: "Grade 7 Math", subject: "Adding decimals", problem: "−6.3 + (−0.12) = ?",
+    id: "math", title: "Grade 7 Math", subject: "Adding decimals",
     page: { src: dir + "sheet-decimals.webp", w: 840, h: 1000 },
     app: { src: dir + "app-decimals.webp", w: 960, h: 1431, row: 0.348, alt: "Matdo Grade’s result. Question 12 is wrong: the student answered −6.15 and the correct answer is −6.42. Possible mistake: the student added 3 and 12 improperly to get 15 instead of aligning decimal places, 0.30 + 0.12 = 0.42." },
     outline: [0.13, 0.35, 0.4, 0.122], focus: "12", answer: [0.235, 0.424, 0.175, 0.044],
@@ -45,39 +45,7 @@ const examples: Example[] = [
     ],
   },
   {
-    id: "letter", title: "Grade 4 Social Studies", subject: "A history letter",
-    problem: "Imagine you’re in the Kentucky militia in 1779. Write to a friend about the two-week march to Fort Sackville.",
-    page: { src: dir + "sheet-letter.webp", w: 1000, h: 1294 },
-    app: { src: dir + "app-letter.webp", w: 960, h: 1073, alt: "Matdo Grade’s reasoning comments. One: “The king wants to start the militia” contradicts the historical fact that the militia fought against the king. Two: “The king is bossing the militia fight every day” confuses the American Patriots with the British forces. Three: “Two-week marches from Kaskaskia to Fort Sackville is all about marching in the militia for two weeks to Fort Sackville” is circular reasoning that repeats the prompt instead of describing the march." },
-    outline: [0.082, 0.074, 0.82, 0.092],
-    // Numbered in the app's own order.
-    notes: [
-      [[0.395, 0.468, 0.355, 0.034], [0.168, 0.51, 0.17, 0.034]],
-      [[0.322, 0.66, 0.46, 0.034], [0.192, 0.704, 0.225, 0.034]],
-      [[0.19, 0.314, 0.675, 0.147]],
-    ],
-  },
-  {
-    id: "cone", title: "Grade 8 Math Contest", subject: "Volume of a cone", problem: "A cone is 7 cm tall and its base has a radius of 3 cm. What is its volume, in terms of π?",
-    page: { src: dir + "sheet-cone.webp", w: 1000, h: 1294 },
-    app: { src: dir + "app-cone.webp", w: 960, h: 1513, row: 0.104, alt: "Matdo Grade’s result. Question 16 is wrong: the student answered 75π cubic centimeters and the correct answer is 21π. Step 2 is marked as the possible mistake: the student wrote one third times π times 9 times 7, but then calculated 66 + 9 = 75 instead of 3 × 7 = 21." },
-    outline: [0.105, 0.052, 0.785, 0.153], focus: "16", answer: [0.165, 0.056, 0.1, 0.045],
-    marks: [
-      { n: "16", right: false, x: 0.062, y: 0.081 }, { n: "17", right: false, x: 0.062, y: 0.215 }, { n: "18", right: false, x: 0.062, y: 0.367 },
-      { n: "19", right: true, x: 0.062, y: 0.499 }, { n: "20", right: true, x: 0.062, y: 0.688 },
-    ],
-  },
-  {
-    id: "science", title: "Grade 7 Science", subject: "Energy in a food chain", problem: "Tertiary consumers get the ____ amount of energy in the energy pyramid.",
-    page: { src: dir + "sheet-science.webp", w: 845, h: 1100 },
-    app: { src: dir + "app-science.webp", w: 960, h: 1128, row: 0.207, alt: "Matdo Grade’s result. Question 9 is wrong: the student answered most and the correct answer is least. It explains the 10% rule: energy decreases with each trophic level upward. Possible mistake: the student wrote that tertiary consumers get the most energy instead of the least." },
-    outline: [0.01, 0.096, 0.915, 0.058], focus: "9", answer: [0.358, 0.094, 0.135, 0.041],
-    marks: [{ n: "8", right: true, x: 0.8, y: 0.078 }, { n: "9", right: false, x: 0.555, y: 0.114 }],
-    others: [extra("reading", 0, "Passage"), extra("reading", 1, "Passage"), extra("reading", 2)], at: 3,
-  },
-  {
     id: "story", title: "Grade 5 Writing", subject: "A story about a first sleepover",
-    problem: "Write a story about a time you did something for the first time.",
     page: { src: "/demo/grade/essay-first-sleepover.jpg", w: 744, h: 1100 }, from: { sample: "essay" },
     outline: [0.037, 0.075, 0.928, 0.064],
     // One box per spelling and grammar fix, in the order of the saved grade.
@@ -87,21 +55,8 @@ const examples: Example[] = [
     ],
   },
   {
-    id: "sprint", title: "Grade 6 Math Contest", subject: "A made-up operation",
-    problem: "Let a ☺ b = 2a − 3b. What is the value of (1 ☺ 2) ☺ 7?",
-    page: { src: "/demo/grade/mathcounts-sprint.jpg", w: 825, h: 1100 }, from: { sample: "sprint", q: "5" },
-    outline: [0.085, 0.632, 0.63, 0.121], focus: "5", answer: [0.122, 0.638, 0.075, 0.038], marks: savedMarks("sprint", 0, 0.034),
-  },
-  {
-    id: "target", title: "Grade 7 Math Contest", subject: "Divisibility",
-    problem: "What is the least positive integer n such that the product of 2016 and n ends in the digits 00?",
-    page: { src: "/demo/grade/mathcounts-target-p2.jpg", w: 825, h: 1100 }, from: { sample: "target", q: "4" },
-    outline: [0.108, 0.463, 0.735, 0.168], focus: "4", answer: [0.155, 0.467, 0.095, 0.05], marks: savedMarks("target", 1, 0.058),
-    others: [extra("target", 0, undefined, 0.058)], at: 1,
-  },
-  {
     id: "college", title: "College Math", subject: "Constrained optimization",
-    problem: "Minimize ‖x − x₀‖² subject to wᵀx = w₀. Answer in terms of x₀, w and w₀.", right: true,
+    right: true,
     page: { src: "/demo/grade/college-lagrange.jpg", w: 811, h: 985 }, from: { sample: "college", q: "7" },
     outline: [0.03, 0.004, 0.92, 0.15], focus: "7", answer: [0.093, 0.577, 0.384, 0.113], marks: savedMarks("college", 0),
   },
@@ -142,12 +97,7 @@ const pagesOf = (e: Example) => {
     const fixes = grade?.pages[0].essayNotes?.filter((n) => n.kind === "spelling") ?? [];
     return (
     <article class="example" id={`example-${e.id}`} data-example={e.id} hidden={i !== 0}>
-      <header>
-        <h3>{e.title}</h3>
-        <dl>
-          <div><dt>The question</dt><dd>{e.problem}</dd></div>
-        </dl>
-      </header>
+      <h3>{e.title}</h3>
 
       <div class="side">
         <h4>Matdo’s marking</h4>
@@ -269,7 +219,7 @@ const pagesOf = (e: Example) => {
         link.querySelector("path")!.setAttribute("d", `M${x1} ${y1}H${xm - r}Q${xm} ${y1} ${xm} ${y1 + s * r}V${y2 - s * r}Q${xm} ${y2} ${xm + r} ${y2}H${x2}`);
       };
       const watch = new ResizeObserver(draw);
-      [ex, ...ex.querySelectorAll("header, .side, .sheet")].forEach((el) => watch.observe(el));
+      [ex, ...ex.querySelectorAll("h3, .side, .sheet")].forEach((el) => watch.observe(el));
     });
   }
 </script>
@@ -277,11 +227,8 @@ const pagesOf = (e: Example) => {
 <style>
   .example { --bad: #b23425; --muted: #55665f; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 72px; row-gap: 28px; align-items: start; margin-top: 28px; padding-top: 32px; border-top: 1px solid rgb(29 59 52 / 0.2); }
   .example[hidden], .sheet[hidden] { display: none; }
-  header { grid-column: 1 / -1; }
-  h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); text-wrap: balance; }
-  dl { max-width: 46rem; margin: 16px 0 0; }
-  dt, h4 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; color: var(--muted); }
-  dd { margin: 2px 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--color-ink); }
+  h3 { grid-column: 1 / -1; font-size: clamp(1.5rem, 2.6vw, 2rem); text-wrap: balance; }
+  h4 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; color: var(--muted); }
   h4 { margin-bottom: 10px; }
 
   .sheet { position: relative; background: #fff; box-shadow: 0 1px 3px rgb(29 59 52 / 0.16), 0 10px 28px rgb(29 59 52 / 0.12); }
@@ -367,8 +314,6 @@ const pagesOf = (e: Example) => {
     .thumbs li { flex: none; }
     .thumb { width: 104px; }
     .app.essay { padding: 16px; }
-    dl { margin-top: 12px; }
-    dd { font-size: 1.1rem; }
     .link { display: none; }
   }
 </style>
