@@ -3,10 +3,10 @@
 // on the left and Matdo's response on the right, joined by a line.
 // Grade levels are our estimates from the topic, not taken from the homework.
 // Results come from real grades in the app; names are removed from the photos.
-// The contest, chemistry, geography, social studies and two proof sheets are ones we made
+// The contest, chemistry, geography, social studies and proof sheets are ones we made
 // ourselves (own questions, reused handwriting), then graded in the app like any other page.
-// The app graded the proofs but placed no marks on them, so none are drawn; their app
-// screens are two joined screenshots, from the explanation down.
+// The app graded the proof but placed no marks on it, so none are drawn; its app
+// screen is two joined screenshots, from the explanation down.
 // `app` is a photo of the real app screen. Where there is none, `from` shows the same
 // result as saved in src/data/gradedSamples.ts, in the app's own words.
 // Boxes are [x, y, width, height] as fractions of the photo. Marks are drawn in clear
@@ -67,27 +67,27 @@ const examples: Example[] = [
     outline: [0.1, 0.376, 0.47, 0.475], focus: "2",
   },
   {
-    id: "chemistry", title: "Grade 9 Chemistry", subject: "Atoms and molecules",
-    page: { src: dir + "sheet-chemistry.webp", w: 1000, h: 1168 },
-    app: { src: dir + "app-chemistry.webp", w: 960, h: 1445, row: 0.279, alt: "Matdo Grade’s result. Question 3 is wrong: the student answered 7 atoms and the correct answer is 12. Possible mistake: the student added 3 and 4 instead of multiplying them." },
-    outline: [0.096, 0.515, 0.774, 0.14], focus: "3", answer: [0.677, 0.545, 0.105, 0.045],
+    id: "chemistry", title: "Grade 9 Chemistry", subject: "Reactions and matter",
+    page: { src: dir + "sheet-chemistry.webp", w: 1000, h: 1227 },
+    app: { src: dir + "app-chemistry.webp", w: 960, h: 1529, row: 0.041, alt: "Matdo Grade’s result. Question 3 is wrong: the student answered that a melting ice cube is a chemical change, because the ice is turned into water, which is a different thing. The correct answer is a physical change, because melting is a change of state and the chemical composition remains H₂O." },
+    outline: [0.096, 0.56, 0.735, 0.147], focus: "3", answer: [0.144, 0.618, 0.622, 0.084],
     marks: [
-      { n: "1", right: true, x: 0.07, y: 0.24 },
-      { n: "2", right: true, x: 0.07, y: 0.39 },
-      { n: "3", right: false, x: 0.07, y: 0.555 },
-      { n: "4", right: true, x: 0.07, y: 0.725 },
+      { n: "1", right: true, x: 0.068, y: 0.257 },
+      { n: "2", right: true, x: 0.068, y: 0.461 },
+      { n: "3", right: false, x: 0.068, y: 0.66 },
+      { n: "4", right: true, x: 0.068, y: 0.861 },
     ],
   },
   {
-    id: "geography", title: "Grade 6 Geography", subject: "Latitude and longitude",
-    page: { src: dir + "sheet-geography.webp", w: 1000, h: 1243 },
-    app: { src: dir + "app-geography.webp", w: 960, h: 1329, row: 0.304, alt: "Matdo Grade’s result. Question 3 is wrong: the student answered 60 degrees north and the correct answer is 40 degrees north. Possible mistake: the student read the longitude line of point B instead of its latitude line." },
-    outline: [0.095, 0.698, 0.61, 0.055], focus: "3", answer: [0.527, 0.702, 0.125, 0.04],
+    id: "geography", title: "Grade 6 Geography", subject: "Latitude and longitude on a US map",
+    page: { src: dir + "sheet-geography.webp", w: 1000, h: 1227 },
+    app: { src: dir + "app-geography.webp", w: 960, h: 1467, row: 0.276, alt: "Matdo Grade’s result. Question 3 is wrong: for Philadelphia the student answered 75° N, 40° W and the correct answer is 40° N, 75° W. Possible mistake, at step 3: the student swapped the latitude and longitude values." },
+    outline: [0.096, 0.737, 0.5, 0.071], focus: "3", answer: [0.138, 0.767, 0.285, 0.037],
     marks: [
-      { n: "1", right: true, x: 0.069, y: 0.512 },
-      { n: "2", right: true, x: 0.069, y: 0.617 },
-      { n: "3", right: false, x: 0.069, y: 0.724 },
-      { n: "4", right: true, x: 0.069, y: 0.845 },
+      { n: "1", right: true, x: 0.068, y: 0.62 },
+      { n: "2", right: true, x: 0.068, y: 0.701 },
+      { n: "3", right: false, x: 0.068, y: 0.785 },
+      { n: "4", right: true, x: 0.068, y: 0.868 },
     ],
   },
   {
@@ -119,12 +119,6 @@ const examples: Example[] = [
     right: true,
     page: { src: "/demo/grade/college-lagrange.jpg", w: 811, h: 985 }, from: { sample: "college", q: "7" },
     outline: [0.03, 0.004, 0.92, 0.15], focus: "7", answer: [0.093, 0.577, 0.384, 0.113], marks: savedMarks("college", 0),
-  },
-  {
-    id: "sqrt2", title: "College Math Proof", subject: "Proving that √2 is irrational",
-    page: { src: dir + "sheet-sqrt2.webp", w: 1000, h: 1272 },
-    app: { src: dir + "app-sqrt2.webp", w: 960, h: 2115, row: 0.024, alt: "Matdo Grade’s response to question 1, which is wrong: the proof is incomplete. Possible mistakes. At step 1: the student did not state that the fraction x/y is in simplest form. At step 3: the student claimed 2y² being even implies y is even, instead of substituting x = 2k to get y² = 2k²." },
-    outline: [0.1, 0.125, 0.62, 0.555], focus: "1",
   },
 ];
 const at = ([x, y, w, h]: Box) => `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%`;
